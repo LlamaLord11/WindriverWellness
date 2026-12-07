@@ -1,0 +1,1493 @@
+
+---
+import '@fontsource-variable/fraunces';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import introHeaderImage from '../assets/images/home/IntroHeader1.webp';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const contactDetails = [
+  {
+    title: 'Call Our Office',
+    value: '(307) 555-0188',
+    href: 'tel:3075550188',
+    description: 'Speak with our team during regular office hours.',
+    icon: 'phone',
+  },
+  {
+    title: 'Email Us',
+    value: 'contact@windriverwellness.example',
+    href: 'mailto:contact@windriverwellness.example',
+    description: 'Send general questions or requests for information.',
+    icon: 'mail',
+  },
+  {
+    title: 'Visit Our Center',
+    value: '100 Community Wellness Road',
+    secondary: 'Fort Washakie, WY 82514',
+    description: 'Our center is located in the Wind River community.',
+    icon: 'map-pin',
+  },
+];
+
+const officeHours = [
+  { day: 'Monday', hours: '8:00 a.m. – 5:00 p.m.' },
+  { day: 'Tuesday', hours: '8:00 a.m. – 5:00 p.m.' },
+  { day: 'Wednesday', hours: '8:00 a.m. – 5:00 p.m.' },
+  { day: 'Thursday', hours: '8:00 a.m. – 5:00 p.m.' },
+  { day: 'Friday', hours: '8:00 a.m. – 5:00 p.m.' },
+  { day: 'Saturday', hours: 'Closed' },
+  { day: 'Sunday', hours: 'Closed' },
+];
+
+const services = [
+  'Individual therapy',
+  'Group therapy and grief support',
+  'Couples and family therapy',
+  'Addiction counseling',
+  'Community wellness programs',
+];
+
+const eligibilityItems = [
+  'Enrolled members of federally recognized tribes',
+  'Children under 18 of an enrolled member, with services extending until age 19',
+  'Spouses of enrolled members, through the designated tribe',
+  "Non-Native women pregnant with an enrolled member's child, through six weeks postpartum",
+];
+---
+
+<BaseLayout title="Contact">
+  <section class="contactHero">
+    <Image
+      src={introHeaderImage}
+      alt="A view of the Wind River community"
+      class="contactHeroImage"
+      widths={[800, 1200, 1800, 2400]}
+      sizes="100vw"
+      quality="high"
+      loading="eager"
+    />
+    <div class="contactHeroOverlay">
+      <div class="container">
+        <p class="eyebrow">We're Here to Help</p>
+        <h1>Contact Our Team</h1>
+        <p>
+          Whether you're looking for support, have questions about our services,
+          or want to get involved in the community, we'd be glad to hear from you.
+        </p>
+        <a class="buttonPrimary" href="#contactForm">Send Us a Message</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="crisisStrip">
+    <p>
+      In crisis right now? Call or text <a href="tel:988">988</a>, the national
+      Suicide &amp; Crisis Lifeline, available 24/7. Our overnight line (6 p.m.
+      to 6 a.m.) opens with the center in June 2027:
+      (307) 555-0142 (demonstration number).
+    </p>
+  </section>
+
+  <section class="contactDetailsSection sectionPadding">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">Get in Touch</p>
+        <h2 class="sectionHeading">We'd Like to Hear From You</h2>
+        <p>
+          Reach out to our team using the contact information below. We're
+          happy to answer general questions and help you find the right place
+          to start.
+        </p>
+      </div>
+
+      <div class="contactDetailsGrid">
+        {contactDetails.map((detail) => (
+          <article class="contactDetailCard">
+            <div class="contactIcon" aria-hidden="true">
+              {detail.icon === 'phone' && (
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              )}
+              {detail.icon === 'mail' && (
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-10 7L2 7" />
+                </svg>
+              )}
+              {detail.icon === 'map-pin' && (
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              )}
+            </div>
+            <h3>{detail.title}</h3>
+            {detail.href ? (
+              <a class="contactDetailValue" href={detail.href}>{detail.value}</a>
+            ) : (
+              <p class="contactDetailValue">{detail.value}</p>
+            )}
+            {detail.secondary && <p class="contactDetailSecondary">{detail.secondary}</p>}
+            <p class="contactDetailDescription">{detail.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="contactFormSection sectionPadding" id="contactForm">
+    <div class="container contactFormLayout">
+      <div class="contactFormIntro">
+        <p class="eyebrow">Send a Message</p>
+        <h2 class="sectionHeading">How Can We Help?</h2>
+        <p>
+          Have a question about our services or want to learn more about the
+          center? Use the form to send a general inquiry.
+        </p>
+        <p>
+          A member of our team would normally follow up using the contact
+          information you provide. This demonstration form does not actually
+          send messages.
+        </p>
+        <div class="formAssurance">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <div>
+            <h3>Your Privacy Matters</h3>
+            <p>
+              Please avoid including sensitive medical, personal, or confidential
+              information in general inquiries.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contactFormCard">
+        <form id="mockContactForm" novalidate>
+          <div class="formField">
+            <label for="contactName">Your Name <span>*</span></label>
+            <input
+              type="text"
+              id="contactName"
+              name="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              minlength="2"
+              maxlength="100"
+              required
+              aria-describedby="contactNameError"
+            />
+            <p class="fieldError" id="contactNameError"></p>
+          </div>
+
+          <div class="formField">
+            <label for="contactEmail">Email Address <span>*</span></label>
+            <input
+              type="email"
+              id="contactEmail"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              maxlength="254"
+              required
+              aria-describedby="contactEmailError"
+            />
+            <p class="fieldError" id="contactEmailError"></p>
+          </div>
+
+          <div class="formField">
+            <label for="contactReason">What Can We Help With? <span>*</span></label>
+            <select
+              id="contactReason"
+              name="reason"
+              required
+              aria-describedby="contactReasonError"
+            >
+              <option value="" selected disabled>Select a topic</option>
+              <option value="individual-therapy">Individual Therapy</option>
+              <option value="group-therapy">Group Therapy</option>
+              <option value="family-therapy">Couples or Family Therapy</option>
+              <option value="eligibility">IHS Eligibility Questions</option>
+              <option value="community">Community Events</option>
+              <option value="other">Other</option>
+            </select>
+            <p class="fieldError" id="contactReasonError"></p>
+          </div>
+
+          <div class="formField">
+            <label for="contactMessage">Your Message <span>*</span></label>
+            <textarea
+              id="contactMessage"
+              name="message"
+              rows="5"
+              placeholder="How can our team help you?"
+              minlength="10"
+              maxlength="2000"
+              required
+              aria-describedby="contactMessageHint contactMessageError"
+            ></textarea>
+            <p class="fieldHint" id="contactMessageHint">
+              Please enter at least 10 characters. Maximum 2,000 characters.
+            </p>
+            <p class="fieldError" id="contactMessageError"></p>
+          </div>
+
+          <div class="formAcknowledgement">
+            <label for="contactPrivacy">
+              <input
+                type="checkbox"
+                id="contactPrivacy"
+                name="privacy"
+                required
+                aria-describedby="contactPrivacyError"
+              />
+              <span>
+                I understand that this is a demonstration form and that my
+                information will not be transmitted, saved, or retained.
+                <strong>*</strong>
+              </span>
+            </label>
+            <p class="fieldError" id="contactPrivacyError"></p>
+          </div>
+
+          <p class="formPrivacyNote">
+            Please do not include sensitive personal, medical, or confidential
+            information in this demonstration form.
+          </p>
+
+          <p class="formValidationMessage" id="contactFormError" role="alert" hidden>
+            Please complete all required fields before submitting.
+          </p>
+
+          <button
+            class="formSubmitButton"
+            id="contactSubmitButton"
+            type="submit"
+            disabled
+          >
+            Submit Message
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <p class="formRequiredNote">Fields marked with * are required.</p>
+        </form>
+
+        <div
+          class="contactFormSuccess"
+          id="contactFormSuccess"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <div class="successIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="m5 12 4 4L19 6" />
+            </svg>
+          </div>
+          <h2>Message Submitted!</h2>
+          <p>
+            Your message has been submitted successfully in this demonstration.
+            This is a mock contact page, and no information has been sent,
+            saved, or retained.
+          </p>
+          <p>
+            In a live version of this website, a member of our team would
+            receive your inquiry and follow up with you.
+          </p>
+          <button class="formResetButton" id="contactFormReset" type="button">
+            Return to Contact Form
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hoursSection sectionPadding">
+    <div class="container hoursLayout">
+      <div class="hoursIntro">
+        <p class="eyebrow">Plan Your Visit</p>
+        <h2 class="sectionHeading">Office Hours</h2>
+        <p>
+          Our team is available during regular office hours to answer questions,
+          provide information, and help connect community members with services.
+        </p>
+        <p>
+          If you need immediate crisis support outside of these hours, call or
+          text 988 for the national Suicide &amp; Crisis Lifeline.
+        </p>
+      </div>
+
+      <div class="hoursCard">
+        <div class="hoursCardHeader">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v6l4 2" />
+          </svg>
+          <h3>Weekly Schedule</h3>
+        </div>
+        <div class="hoursList">
+          {officeHours.map((item) => (
+            <div class="hoursRow">
+              <span>{item.day}</span>
+              <span class={item.hours === 'Closed' ? 'closedHours' : ''}>{item.hours}</span>
+            </div>
+          ))}
+        </div>
+        <p class="hoursFootnote">
+          Hours are provided for this demonstration website and may not reflect
+          actual operating hours.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicesSection sectionPadding">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">Finding Support</p>
+        <h2 class="sectionHeading">How We Can Help</h2>
+        <p>
+          Our center is focused on accessible mental health and wellness
+          services for the Wind River Reservation community.
+        </p>
+      </div>
+
+      <div class="servicesGrid">
+        {services.map((service) => (
+          <div class="serviceItem">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5 12 4 4L19 6" />
+            </svg>
+            <span>{service}</span>
+          </div>
+        ))}
+      </div>
+      <div class="servicesLinkWrap">
+        <a class="textLink" href={`${baseUrl}/programs/`}>
+          Explore Our Programs
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="eligibilitySection sectionPadding">
+    <div class="container eligibilityLayout">
+      <div>
+        <p class="eyebrow">Access to Care</p>
+        <h2 class="sectionHeading">Questions About Eligibility?</h2>
+        <p>
+          Our services are designed to support the Wind River Reservation
+          community. Indian Health Service eligibility can depend on tribal
+          enrollment and family circumstances.
+        </p>
+        <p>
+          If you're unsure whether you qualify, contact our team and we can
+          help point you toward the appropriate information.
+        </p>
+      </div>
+      <div class="eligibilityCard">
+        <h3>General IHS Eligibility Categories</h3>
+        <ul>
+          {eligibilityItems.map((item) => (
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12 4 4L19 6" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p>
+          These are general categories and are not a determination of eligibility.
+          Contact the appropriate tribal or IHS office for official guidance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contactClosing">
+    <div class="container">
+      <p class="eyebrow">You Don't Have to Navigate It Alone</p>
+      <h2>Taking the First Step Can Make a Difference.</h2>
+      <p>
+        Whether you're seeking support for yourself, a family member, or the
+        wider community, we're here to help you find a place to begin.
+      </p>
+      <div class="closingButtons">
+        <a class="buttonLight" href={`${baseUrl}/get-help/`}>Get Help</a>
+        <a class="buttonOutlineLight" href="#contactForm">Contact Our Team</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    type ContactField = {
+      input: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+      error: HTMLElement;
+      messages: Record<string, string>;
+    };
+
+    const contactForm = document.querySelector<HTMLFormElement>('#mockContactForm');
+    const contactFormSuccess = document.querySelector<HTMLDivElement>('#contactFormSuccess');
+    const contactFormReset = document.querySelector<HTMLButtonElement>('#contactFormReset');
+    const contactSubmitButton = document.querySelector<HTMLButtonElement>('#contactSubmitButton');
+    const contactFormError = document.querySelector<HTMLParagraphElement>('#contactFormError');
+
+    const contactFields: ContactField[] = [
+      {
+        input: document.querySelector<HTMLInputElement>('#contactName')!,
+        error: document.querySelector<HTMLElement>('#contactNameError')!,
+        messages: {
+          valueMissing: 'Please enter your name.',
+          tooShort: 'Your name must contain at least 2 characters.',
+          tooLong: 'Your name cannot exceed 100 characters.',
+          customError: 'Please enter a valid name.',
+        },
+      },
+      {
+        input: document.querySelector<HTMLInputElement>('#contactEmail')!,
+        error: document.querySelector<HTMLElement>('#contactEmailError')!,
+        messages: {
+          valueMissing: 'Please enter your email address.',
+          typeMismatch: 'Please enter a valid email address.',
+          tooLong: 'Your email address is too long.',
+        },
+      },
+      {
+        input: document.querySelector<HTMLSelectElement>('#contactReason')!,
+        error: document.querySelector<HTMLElement>('#contactReasonError')!,
+        messages: {
+          valueMissing: 'Please select a reason for contacting us.',
+        },
+      },
+      {
+        input: document.querySelector<HTMLTextAreaElement>('#contactMessage')!,
+        error: document.querySelector<HTMLElement>('#contactMessageError')!,
+        messages: {
+          valueMissing: 'Please enter a message.',
+          tooShort: 'Your message must contain at least 10 characters.',
+          tooLong: 'Your message cannot exceed 2,000 characters.',
+          customError: 'Your message must contain at least 10 non-whitespace characters.',
+        },
+      },
+      {
+        input: document.querySelector<HTMLInputElement>('#contactPrivacy')!,
+        error: document.querySelector<HTMLElement>('#contactPrivacyError')!,
+        messages: {
+          valueMissing: 'Please acknowledge that this is a demonstration form.',
+        },
+      },
+    ];
+
+    const getFieldMessage = (field: ContactField) => {
+      const input = field.input;
+
+      if (input.id === 'contactName') {
+        const name = (input as HTMLInputElement).value.trim();
+        input.setCustomValidity(
+          name.length > 0 && name.length < 2
+            ? 'Please enter at least 2 characters.'
+            : ''
+        );
+      }
+
+      if (input.id === 'contactMessage') {
+        const message = (input as HTMLTextAreaElement).value.trim();
+        input.setCustomValidity(
+          message.length > 0 && message.length < 10
+            ? 'Please enter at least 10 non-whitespace characters.'
+            : ''
+        );
+      }
+
+      const validity = input.validity;
+      const validityKeys = [
+        'valueMissing',
+        'typeMismatch',
+        'tooShort',
+        'tooLong',
+        'customError',
+      ];
+
+      for (const key of validityKeys) {
+        if (validity[key as keyof ValidityState]) {
+          return field.messages[key] ?? 'Please check this field.';
+        }
+      }
+
+      return '';
+    };
+
+    const validateField = (field: ContactField, showError = true) => {
+      const message = getFieldMessage(field);
+      const isValid = field.input.validity.valid;
+
+      if (showError) {
+        field.error.textContent = message;
+        field.input.setAttribute('aria-invalid', String(!isValid));
+      }
+
+      return isValid;
+    };
+
+    const validateForm = () => {
+      const isValid = contactFields.every((field) => validateField(field, false));
+
+      if (contactSubmitButton) {
+        contactSubmitButton.disabled = !isValid;
+      }
+
+      return isValid;
+    };
+
+    contactFields.forEach((field) => {
+      field.input.addEventListener('input', () => {
+        validateField(field);
+        validateForm();
+
+        if (contactFormError) {
+          contactFormError.hidden = true;
+        }
+      });
+
+      field.input.addEventListener('change', () => {
+        validateField(field);
+        validateForm();
+
+        if (contactFormError) {
+          contactFormError.hidden = true;
+        }
+      });
+
+      field.input.addEventListener('blur', () => {
+        validateField(field);
+      });
+    });
+
+    contactForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const isValid = contactFields.every((field) => validateField(field));
+
+      if (!isValid) {
+        if (contactFormError) {
+          contactFormError.hidden = false;
+        }
+
+        contactFields.find((field) => !field.input.validity.valid)?.input.focus();
+        return;
+      }
+
+      if (contactFormSuccess) {
+        contactForm.hidden = true;
+        contactFormSuccess.hidden = false;
+        contactFormSuccess.focus();
+      }
+    });
+
+    contactFormReset?.addEventListener('click', () => {
+      contactForm?.reset();
+
+      contactFields.forEach((field) => {
+        field.input.setCustomValidity('');
+        field.input.removeAttribute('aria-invalid');
+        field.error.textContent = '';
+      });
+
+      if (contactForm) {
+        contactForm.hidden = false;
+      }
+
+      if (contactFormSuccess) {
+        contactFormSuccess.hidden = true;
+      }
+
+      if (contactFormError) {
+        contactFormError.hidden = true;
+      }
+
+      validateForm();
+      document.querySelector<HTMLElement>('#contactName')?.focus();
+    });
+
+    validateForm();
+  </script>
+</BaseLayout>
+
+<style>
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  .container {
+    width: min(1120px, calc(100% - 3rem));
+    margin: 0 auto;
+  }
+
+  .sectionPadding {
+    padding: 5.5rem 0;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.8rem;
+    color: #56836a;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .sectionHeading {
+    margin: 0 0 1rem;
+    color: #174b39;
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.12;
+  }
+
+  .contactHero {
+    position: relative;
+    min-height: 440px;
+    overflow: hidden;
+    background: #174b39;
+  }
+
+  .contactHeroImage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+  }
+
+  .contactHero::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(9, 39, 29, 0.88), rgba(9, 39, 29, 0.34));
+    content: '';
+  }
+
+  .contactHeroOverlay {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 440px;
+    align-items: center;
+    padding: 5rem 0;
+  }
+
+  .contactHeroOverlay .container {
+    color: #fff;
+  }
+
+  .contactHero .eyebrow {
+    color: #d4e6d7;
+  }
+
+  .contactHero h1 {
+    max-width: 760px;
+    margin: 0 0 1.2rem;
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    font-weight: 600;
+    line-height: 1.04;
+  }
+
+  .contactHeroOverlay .container > p:not(.eyebrow) {
+    max-width: 650px;
+    margin: 0 0 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.12rem;
+    line-height: 1.75;
+  }
+
+  .buttonPrimary,
+  .buttonLight,
+  .buttonOutlineLight {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.35rem;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 160ms ease, background 160ms ease;
+  }
+
+  .buttonPrimary {
+    color: #173e30;
+    background: #fff;
+  }
+
+  .buttonPrimary:hover,
+  .buttonLight:hover,
+  .buttonOutlineLight:hover {
+    transform: translateY(-2px);
+  }
+
+  .crisisStrip {
+    padding: 1rem 1.5rem;
+    color: #fff;
+    background: #174b39;
+    text-align: center;
+  }
+
+  .crisisStrip p {
+    max-width: 1050px;
+    margin: 0 auto;
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .crisisStrip a {
+    color: #fff;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .sectionIntro {
+    max-width: 700px;
+    margin: 0 auto 2.8rem;
+    text-align: center;
+  }
+
+  .sectionIntro > p:last-child {
+    margin: 0;
+    color: #5d6d62;
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+
+  .contactDetailsSection {
+    background: #fbfcfa;
+  }
+
+  .contactDetailsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.3rem;
+  }
+
+  .contactDetailCard {
+    min-width: 0;
+    padding: 2rem 1.6rem;
+    border: 1px solid #e1e9e1;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(25, 64, 43, 0.045);
+  }
+
+  .contactIcon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    margin-bottom: 1.2rem;
+    border-radius: 12px;
+    color: #28684e;
+    background: #eaf2eb;
+  }
+
+  .contactIcon svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+
+  .contactDetailCard h3 {
+    margin: 0 0 0.65rem;
+    color: #234c39;
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .contactDetailValue {
+    display: block;
+    margin: 0;
+    color: #28684e;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  a.contactDetailValue:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .contactDetailSecondary {
+    margin: 0.15rem 0 0;
+    color: #28684e;
+    font-weight: 700;
+  }
+
+  .contactDetailDescription {
+    margin: 0.8rem 0 0;
+    color: #68766d;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .contactFormSection {
+    background: #f0f5ef;
+    scroll-margin-top: 2rem;
+  }
+
+  .contactFormLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 5.5rem);
+  }
+
+  .contactFormIntro {
+    padding-top: 1rem;
+  }
+
+  .contactFormIntro > p:not(.eyebrow) {
+    color: #5d6d62;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .formAssurance {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 1.2rem;
+    border: 1px solid #dce8dc;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.68);
+  }
+
+  .formAssurance svg {
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    color: #28684e;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+
+  .formAssurance h3 {
+    margin: 0 0 0.35rem;
+    color: #234c39;
+    font-size: 1rem;
+  }
+
+  .formAssurance p {
+    margin: 0;
+    color: #68766d;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .contactFormCard {
+    min-width: 0;
+    padding: clamp(1.4rem, 4vw, 2.5rem);
+    border: 1px solid #e0e9e0;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 12px 36px rgba(25, 64, 43, 0.075);
+  }
+
+  .contactFormCard form {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .formField {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .formField label {
+    color: #294d39;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .formField label span,
+  .formAcknowledgement strong {
+    color: #a13f35;
+  }
+
+  .formField input,
+  .formField select,
+  .formField textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid #cfdacf;
+    border-radius: 7px;
+    outline: 3px solid transparent;
+    color: #263e30;
+    background: #fff;
+    font: inherit;
+    font-size: 0.94rem;
+    transition: border-color 150ms ease, outline-color 150ms ease;
+  }
+
+  .formField input,
+  .formField select {
+    min-height: 48px;
+  }
+
+  .formField textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .formField input::placeholder,
+  .formField textarea::placeholder {
+    color: #89958b;
+  }
+
+  .formField input:focus,
+  .formField select:focus,
+  .formField textarea:focus {
+    border-color: #43805c;
+    outline-color: rgba(67, 128, 92, 0.14);
+  }
+
+  .formField input[aria-invalid='true'],
+  .formField select[aria-invalid='true'],
+  .formField textarea[aria-invalid='true'] {
+    border-color: #a13f35;
+    outline-color: rgba(161, 63, 53, 0.12);
+  }
+
+  .fieldHint {
+    margin: 0;
+    color: #68766d;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .fieldError {
+    min-height: 0;
+    margin: 0;
+    color: #a13f35;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .fieldError:empty {
+    display: none;
+  }
+
+  .formAcknowledgement {
+    margin-top: 0.2rem;
+  }
+
+  .formAcknowledgement label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: #536258;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    cursor: pointer;
+  }
+
+  .formAcknowledgement input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    accent-color: #28684e;
+    cursor: pointer;
+  }
+
+  .formPrivacyNote {
+    margin: -0.25rem 0 0;
+    padding: 0.9rem 1rem;
+    border-left: 3px solid #8ba98d;
+    color: #657369;
+    background: #f3f7f2;
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  .formValidationMessage {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    color: #8b3028;
+    background: #fbecea;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .formValidationMessage[hidden],
+  .contactFormSuccess[hidden] {
+    display: none;
+  }
+
+  .formSubmitButton,
+  .formResetButton {
+    display: inline-flex;
+    min-height: 49px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 0.85rem 1.3rem;
+    border: 1px solid #28684e;
+    border-radius: 7px;
+    color: #fff;
+    background: #28684e;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+  }
+
+  .formSubmitButton:hover:not(:disabled),
+  .formResetButton:hover {
+    transform: translateY(-1px);
+    background: #174b39;
+  }
+
+  .formSubmitButton:focus-visible,
+  .formResetButton:focus-visible,
+  .buttonPrimary:focus-visible,
+  .buttonLight:focus-visible,
+  .buttonOutlineLight:focus-visible {
+    outline: 3px solid #8caf91;
+    outline-offset: 3px;
+  }
+
+  .formSubmitButton:disabled {
+    border-color: #aab8ad;
+    color: #65736a;
+    background: #dce3dd;
+    cursor: not-allowed;
+    opacity: 0.85;
+  }
+
+  .formSubmitButton svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+
+  .formRequiredNote {
+    margin: -0.6rem 0 0;
+    color: #68766d;
+    font-size: 0.82rem;
+  }
+
+  .contactFormSuccess {
+    padding: 1.5rem 0;
+    text-align: center;
+  }
+
+  .successIcon {
+    display: grid;
+    width: 66px;
+    height: 66px;
+    place-items: center;
+    margin: 0 auto 1.3rem;
+    border-radius: 50%;
+    color: #28684e;
+    background: #e7f2e8;
+  }
+
+  .successIcon svg {
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .contactFormSuccess h2 {
+    margin: 0 0 1rem;
+    color: #174b39;
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  .contactFormSuccess p {
+    max-width: 480px;
+    margin: 0 auto 1rem;
+    color: #5d6d62;
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+
+  .contactFormSuccess .formResetButton {
+    margin-top: 1rem;
+  }
+
+  .hoursSection {
+    background: #fff;
+  }
+
+  .hoursLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .hoursIntro > p:not(.eyebrow) {
+    color: #5d6d62;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .hoursCard {
+    padding: 2rem;
+    border: 1px solid #e0e9e0;
+    border-radius: 13px;
+    background: #fbfcfa;
+  }
+
+  .hoursCardHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .hoursCardHeader svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: #28684e;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+
+  .hoursCardHeader h3 {
+    margin: 0;
+    color: #234c39;
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .hoursList {
+    border-top: 1px solid #e1e9e1;
+  }
+
+  .hoursRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e1e9e1;
+    color: #46584b;
+    font-size: 0.92rem;
+  }
+
+  .hoursRow span:last-child {
+    font-weight: 650;
+    text-align: right;
+  }
+
+  .hoursRow .closedHours {
+    color: #8a6a55;
+  }
+
+  .hoursFootnote {
+    margin: 1rem 0 0;
+    color: #78847b;
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .servicesSection {
+    background: #f4f7f2;
+  }
+
+  .servicesGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1.5rem;
+  }
+
+  .serviceItem {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem;
+    border: 1px solid #e0e9e0;
+    border-radius: 9px;
+    background: #fff;
+    color: #405647;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .serviceItem svg {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    fill: none;
+    stroke: #43805c;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .servicesLinkWrap {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .textLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #28684e;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .textLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .textLink span {
+    font-size: 1.2rem;
+  }
+
+  .eligibilitySection {
+    background: #fff;
+  }
+
+  .eligibilityLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .eligibilityLayout > div:first-child > p:not(.eyebrow) {
+    color: #5d6d62;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .eligibilityCard {
+    padding: 2rem;
+    border: 1px solid #e0e9e0;
+    border-radius: 13px;
+    background: #fbfcfa;
+  }
+
+  .eligibilityCard h3 {
+    margin: 0 0 1.2rem;
+    color: #234c39;
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .eligibilityCard ul {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .eligibilityCard li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    color: #526357;
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  .eligibilityCard li svg {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    margin-top: 0.15rem;
+    fill: none;
+    stroke: #43805c;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .eligibilityCard > p {
+    margin: 1.4rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid #e1e9e1;
+    color: #78847b;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .contactClosing {
+    padding: 5rem 0;
+    color: #fff;
+    background: linear-gradient(125deg, #123f30, #28684e);
+    text-align: center;
+  }
+
+  .contactClosing .eyebrow {
+    color: #c5dfc9;
+  }
+
+  .contactClosing h2 {
+    max-width: 760px;
+    margin: 0 auto 1rem;
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .contactClosing p:not(.eyebrow) {
+    max-width: 650px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .closingButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .buttonLight {
+    color: #174b39;
+    background: #fff;
+  }
+
+  .buttonOutlineLight {
+    border-color: rgba(255, 255, 255, 0.75);
+    color: #fff;
+    background: transparent;
+  }
+
+  @media (max-width: 850px) {
+    .contactDetailsGrid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contactFormLayout,
+    .hoursLayout,
+    .eligibilityLayout {
+      grid-template-columns: 1fr;
+    }
+
+    .contactFormIntro {
+      max-width: 680px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      width: min(100% - 2rem, 1120px);
+    }
+
+    .sectionPadding {
+      padding: 3.8rem 0;
+    }
+
+    .contactHero,
+    .contactHeroOverlay {
+      min-height: 400px;
+    }
+
+    .contactHeroOverlay {
+      padding: 3.5rem 0;
+    }
+
+    .contactHero h1 {
+      font-size: clamp(2.5rem, 12vw, 3.5rem);
+    }
+
+    .contactHeroOverlay .container > p:not(.eyebrow) {
+      font-size: 1rem;
+    }
+
+    .contactDetailsGrid,
+    .servicesGrid {
+      grid-template-columns: 1fr;
+    }
+
+    .contactDetailCard {
+      padding: 1.5rem;
+    }
+
+    .contactFormCard,
+    .hoursCard,
+    .eligibilityCard {
+      padding: 1.3rem;
+    }
+
+    .hoursRow {
+      font-size: 0.86rem;
+    }
+
+    .closingButtons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .buttonLight,
+    .buttonOutlineLight {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

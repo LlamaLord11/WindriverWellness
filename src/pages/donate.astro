@@ -1,0 +1,874 @@
+---
+import '@fontsource-variable/fraunces';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { donationFundList, getFundPercent } from '../data/donationFunds';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const presetAmounts = [25, 50, 100, 250];
+
+const fundOptions = [
+  ...donationFundList.map((donationFund) => ({ id: donationFund.id, name: donationFund.name })),
+  { id: 'most-needed', name: "Where it's needed most" },
+];
+
+const supportAreas = [
+  {
+    title: 'Overnight Crisis Line',
+    description:
+      'When the office is closed and everyone else is asleep, someone is on the other end of the line, from 6 p.m. to 6 a.m.',
+    iconPaths:
+      '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  },
+  {
+    title: 'Front Desk Coverage',
+    description: 'Our front desk is the first friendly face for anyone walking through our doors.',
+    iconPaths:
+      '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  },
+  {
+    title: 'Community Outreach',
+    description:
+      'Monthly community events and school visits every semester bring care into schools and community gathering places.',
+    iconPaths:
+      '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  },
+];
+
+const otherWays = [
+  {
+    title: 'Volunteer',
+    description: 'Keep our front desk open and be the first friendly face for the community.',
+    buttonLabel: 'Volunteer',
+    href: `${baseUrl}/mock-notice/?from=volunteer`,
+  },
+  {
+    title: 'Businesses and Sponsors',
+    description: 'Partner with us to fund a program or help host a community event.',
+    buttonLabel: 'Contact our team',
+    href: `${baseUrl}/contact/`,
+  },
+  {
+    title: 'Spread the Word',
+    description: 'Share an upcoming event with someone who could use the support.',
+    buttonLabel: 'See upcoming events',
+    href: `${baseUrl}/news/`,
+  },
+];
+---
+
+<BaseLayout title="Donate">
+  <PageHeader
+    title="Support the Center"
+    subtitle="Your gift keeps our overnight crisis line open, our front desk staffed, and our outreach reaching schools and community gathering places."
+    eyebrow="Make a Gift"
+  />
+
+  <section class="whySection">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">Why Giving Matters</p>
+        <h2 class="sectionHeading isCentered">Donations Fill the Gap</h2>
+        <p>
+          Indian Health Service funding supports the center's core operations, but it doesn't cover
+          every need and cost of running it day to day. Donations from the businesses, families, and
+          volunteers of the Wind River region fill that gap. Three things depend on them:
+        </p>
+      </div>
+      <div class="supportGrid">
+        {
+          supportAreas.map((supportArea) => (
+            <article class="supportCard">
+              <div class="supportIcon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  set:html={supportArea.iconPaths}
+                />
+              </div>
+              <h3>{supportArea.title}</h3>
+              <p>{supportArea.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="giveSection" id="giveNow">
+    <div class="container giveLayout">
+      <div class="giveIntro">
+        <p class="eyebrow">Make a Gift</p>
+        <h2 class="sectionHeading">Give Now</h2>
+        <p>Choose a frequency, an amount, and the fund you would like to support.</p>
+        <div class="demoNote">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4M12 8h.01" />
+          </svg>
+          <p>
+            This is a demonstration site. No payment information is collected or processed, and no
+            donation is made.
+          </p>
+        </div>
+      </div>
+
+      <div class="giveCard">
+        <form id="donationForm" method="get" action={`${baseUrl}/mock-notice/`} novalidate>
+          <input type="hidden" name="from" value="donate" />
+
+          <fieldset class="optionGroup">
+            <legend>Frequency</legend>
+            <div class="segmented">
+              <label class="segmentOption">
+                <input type="radio" name="frequency" value="one-time" checked />
+                <span>One-time</span>
+              </label>
+              <label class="segmentOption">
+                <input type="radio" name="frequency" value="monthly" />
+                <span>Monthly</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="optionGroup">
+            <legend>Amount</legend>
+            <div class="amountGrid">
+              {
+                presetAmounts.map((presetAmount, presetIndex) => (
+                  <label class="amountOption">
+                    <input
+                      type="radio"
+                      name="amount"
+                      value={presetAmount}
+                      checked={presetIndex === 1}
+                    />
+                    <span>${presetAmount}</span>
+                  </label>
+                ))
+              }
+              <label class="amountOption">
+                <input type="radio" name="amount" value="other" />
+                <span>Other</span>
+              </label>
+            </div>
+            <div class="customAmount" id="customAmountWrap" hidden>
+              <label for="customAmount">Enter an amount (USD)</label>
+              <div class="customAmountInput">
+                <span aria-hidden="true">$</span>
+                <input
+                  type="text"
+                  id="customAmount"
+                  name="customAmount"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="0"
+                  aria-describedby="customAmountError"
+                  disabled
+                />
+              </div>
+              <p class="fieldError" id="customAmountError"></p>
+            </div>
+          </fieldset>
+
+          <div class="selectField">
+            <label for="donationFund">Fund</label>
+            <select id="donationFund" name="fund">
+              {
+                fundOptions.map((fundOption) => (
+                  <option value={fundOption.id} selected={fundOption.id === 'most-needed'}>
+                    {fundOption.name}
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+
+          <button class="giveButton" id="giveButton" type="submit">Donate $50</button>
+          <p class="giveNote">Demonstration site. No payment information is collected or processed.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="fundsSection">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">Our Funds</p>
+        <h2 class="sectionHeading isCentered">Choose What Matters Most</h2>
+        <p>
+          Every fund has a goal. Give to the one that matters most to you, or give where it's needed
+          most.
+        </p>
+      </div>
+      <div class="fundsGrid">
+        {
+          donationFundList.map((donationFund) => (
+            <article class="fundCard">
+              <h3>{donationFund.name}</h3>
+              <p>{donationFund.description}</p>
+              <div class="fundProgress">
+                <div class="fundLabels">
+                  <span>
+                    ${donationFund.raised.toLocaleString('en-US')} of ${donationFund.goal.toLocaleString('en-US')}
+                  </span>
+                  <span>{getFundPercent(donationFund)}% funded</span>
+                </div>
+                <div
+                  class="fundTrack"
+                  role="progressbar"
+                  aria-label={`${donationFund.name} fund progress`}
+                  aria-valuenow={getFundPercent(donationFund)}
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <div class="fundFill" style={`width: ${getFundPercent(donationFund)}%`}></div>
+                </div>
+              </div>
+              <a class="fundButton" href="#giveNow" data-fund={donationFund.id}>
+                Give to this fund
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="waysSection">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">More Ways to Help</p>
+        <h2 class="sectionHeading isCentered">Not Ready to Give? You Can Still Help</h2>
+      </div>
+      <div class="waysGrid">
+        {
+          otherWays.map((otherWay) => (
+            <article class="wayCard">
+              <h3>{otherWay.title}</h3>
+              <p>{otherWay.description}</p>
+              <a class="buttonPrimary wayButton" href={otherWay.href}>
+                {otherWay.buttonLabel}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="closingCta">
+    <div class="closingCtaInner">
+      <h2>Thank you for standing with the Wind River community.</h2>
+      <p>Every gift and every hour of volunteer time helps keep the center open to the people it serves.</p>
+      <div class="closingButtons">
+        <a class="ctaButtonLight" href="#giveNow">Give Now</a>
+        <a class="ctaButtonOutline" href={`${baseUrl}/mock-notice/?from=volunteer`}>Volunteer</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const donationForm = document.querySelector<HTMLFormElement>('#donationForm');
+  const customAmountWrap = document.querySelector<HTMLElement>('#customAmountWrap');
+  const customAmountInput = document.querySelector<HTMLInputElement>('#customAmount');
+  const customAmountError = document.querySelector<HTMLElement>('#customAmountError');
+  const giveButton = document.querySelector<HTMLButtonElement>('#giveButton');
+  const fundSelect = document.querySelector<HTMLSelectElement>('#donationFund');
+
+  const minimumAmount = 1;
+  const maximumAmount = 100000;
+
+  const getCheckedValue = (inputName: string) =>
+    donationForm?.querySelector<HTMLInputElement>(`input[name="${inputName}"]:checked`)?.value ?? '';
+
+  const parseCustomAmount = () => {
+    const cleanedValue = (customAmountInput?.value ?? '').replace(/[$,\s]/g, '');
+
+    if (!/^\d+(\.\d{1,2})?$/.test(cleanedValue)) return null;
+
+    const parsedAmount = Number(cleanedValue);
+
+    if (parsedAmount < minimumAmount || parsedAmount > maximumAmount) return null;
+
+    return parsedAmount;
+  };
+
+  const getCurrentAmount = () => {
+    const selectedAmount = getCheckedValue('amount');
+
+    if (selectedAmount === 'other') return parseCustomAmount();
+
+    return Number(selectedAmount) || null;
+  };
+
+  const formatAmount = (amount: number) =>
+    Number.isInteger(amount) ? amount.toLocaleString('en-US') : amount.toFixed(2);
+
+  const updateButtonLabel = () => {
+    if (!giveButton) return;
+
+    const currentAmount = getCurrentAmount();
+    const frequencySuffix = getCheckedValue('frequency') === 'monthly' ? ' monthly' : '';
+
+    giveButton.textContent =
+      currentAmount === null ? 'Donate' : `Donate $${formatAmount(currentAmount)}${frequencySuffix}`;
+  };
+
+  const clearCustomAmountError = () => {
+    if (customAmountError) customAmountError.textContent = '';
+    customAmountInput?.removeAttribute('aria-invalid');
+  };
+
+  const updateCustomAmountVisibility = () => {
+    const isOtherSelected = getCheckedValue('amount') === 'other';
+
+    if (customAmountWrap) customAmountWrap.hidden = !isOtherSelected;
+
+    if (customAmountInput) {
+      customAmountInput.disabled = !isOtherSelected;
+      if (isOtherSelected) customAmountInput.focus();
+    }
+
+    clearCustomAmountError();
+  };
+
+  donationForm?.addEventListener('change', (changeEvent) => {
+    const changedInput = changeEvent.target as HTMLInputElement;
+
+    if (changedInput.name === 'amount') updateCustomAmountVisibility();
+
+    updateButtonLabel();
+  });
+
+  customAmountInput?.addEventListener('input', () => {
+    clearCustomAmountError();
+    updateButtonLabel();
+  });
+
+  donationForm?.addEventListener('submit', (submitEvent) => {
+    if (getCheckedValue('amount') !== 'other' || parseCustomAmount() !== null) return;
+
+    submitEvent.preventDefault();
+
+    if (customAmountError) {
+      customAmountError.textContent = 'Please enter an amount between $1 and $100,000.';
+    }
+
+    customAmountInput?.setAttribute('aria-invalid', 'true');
+    customAmountInput?.focus();
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-fund]').forEach((fundLink) => {
+    fundLink.addEventListener('click', () => {
+      if (fundSelect && fundLink.dataset.fund) fundSelect.value = fundLink.dataset.fund;
+    });
+  });
+
+  updateButtonLabel();
+</script>
+
+<style>
+  :global(main:has(.closingCta) + .siteFooter) {
+    margin-top: 0;
+  }
+  .eyebrow {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--colorPrimaryDark);
+  }
+  .sectionHeading {
+    margin: 0 0 1rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--colorPrimaryDark);
+  }
+  .sectionHeading::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 0.8rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1fb58f, #7cc4b4);
+  }
+  .sectionHeading.isCentered {
+    text-align: center;
+  }
+  .sectionHeading.isCentered::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sectionIntro {
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+  .sectionIntro p:last-child {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .whySection {
+    --waveHeight: 64px;
+    margin-top: calc(var(--waveHeight) * -1);
+    padding: calc(4.5rem + var(--waveHeight)) 0 4.5rem;
+    background: #ffffff;
+  }
+  .supportGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .supportCard {
+    padding: 1.75rem;
+    border: 1px solid #d9ece4;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 76, 58, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .supportCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(15, 76, 58, 0.2);
+  }
+  .supportIcon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1rem;
+    border-radius: 14px;
+    color: #ffffff;
+    background: linear-gradient(160deg, #0f4c3a, #1fb58f);
+  }
+  .supportIcon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .supportCard h3,
+  .fundCard h3,
+  .wayCard h3 {
+    margin: 0 0 0.5rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.3rem;
+    color: #0d2f27;
+  }
+  .supportCard p {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .giveSection {
+    padding: 4.5rem 0 5rem;
+    scroll-margin-top: 4rem;
+    background: linear-gradient(180deg, #c9f0e1 0%, #ffffff 100%);
+  }
+  .giveLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 4.5rem);
+  }
+  .giveIntro > p:not(.eyebrow) {
+    color: var(--colorText);
+  }
+  .demoNote {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 1.75rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid #b9dccd;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .demoNote svg {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    color: var(--colorPrimary);
+  }
+  .demoNote p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--colorMuted);
+  }
+  .giveCard {
+    min-width: 0;
+    padding: clamp(1.4rem, 4vw, 2.5rem);
+    border: 1px solid #d9ece4;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 18px 44px rgba(15, 76, 58, 0.2);
+  }
+  .giveCard form {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .optionGroup {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+  .optionGroup legend,
+  .selectField label,
+  .customAmount label {
+    display: block;
+    margin-bottom: 0.6rem;
+    padding: 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0d2f27;
+  }
+  .segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    padding: 0.35rem;
+    border-radius: 999px;
+    background: var(--colorSurface);
+  }
+  .segmentOption,
+  .amountOption {
+    position: relative;
+  }
+  .segmentOption input,
+  .amountOption input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .segmentOption span {
+    display: block;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--colorPrimaryDark);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .segmentOption input:checked + span {
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f4c3a, #1fb58f);
+    box-shadow: 0 6px 14px rgba(15, 76, 58, 0.3);
+  }
+  .amountGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 0.6rem;
+  }
+  .amountOption span {
+    display: block;
+    padding: 0.9rem 0.5rem;
+    border: 2px solid #bfdacf;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--colorPrimaryDark);
+    background: #ffffff;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .amountOption:hover span {
+    border-color: #7cc4b4;
+  }
+  .amountOption input:checked + span {
+    border-color: #1fb58f;
+    background: #e9f8f1;
+    box-shadow: 0 6px 14px rgba(15, 76, 58, 0.18);
+  }
+  .segmentOption input:focus-visible + span,
+  .amountOption input:focus-visible + span {
+    outline: 3px solid var(--colorText);
+    outline-offset: 2px;
+  }
+  .customAmount {
+    margin-top: 1rem;
+  }
+  .customAmount[hidden] {
+    display: none;
+  }
+  .customAmountInput {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1rem;
+    border: 1px solid #bfdacf;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  .customAmountInput span {
+    font-weight: 700;
+    color: var(--colorPrimaryDark);
+  }
+  .customAmountInput input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--colorText);
+  }
+  .customAmountInput:focus-within {
+    border-color: #1fb58f;
+    outline: 3px solid rgba(31, 181, 143, 0.25);
+  }
+  .customAmountInput:has(input[aria-invalid='true']) {
+    border-color: #a13f35;
+  }
+  .fieldError {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: #a13f35;
+  }
+  .fieldError:empty {
+    display: none;
+  }
+  .selectField select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.85rem 1rem;
+    border: 1px solid #bfdacf;
+    border-radius: 12px;
+    outline: 3px solid transparent;
+    color: var(--colorText);
+    background: #ffffff;
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease, outline-color 0.15s ease;
+  }
+  .selectField select:focus {
+    border-color: #1fb58f;
+    outline-color: rgba(31, 181, 143, 0.25);
+  }
+  .giveButton {
+    padding: 1rem 1.8rem;
+    border: none;
+    border-radius: 999px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f4c3a, #1fb58f);
+    box-shadow: 0 12px 28px rgba(15, 76, 58, 0.35);
+    font: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .giveButton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(15, 76, 58, 0.45);
+  }
+  .giveButton:focus-visible {
+    outline: 3px solid var(--colorText);
+    outline-offset: 3px;
+  }
+  .giveNote {
+    margin: -0.5rem 0 0;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--colorMuted);
+  }
+  .fundsSection {
+    padding: 4.5rem 0;
+    background: var(--colorSurface);
+  }
+  .fundsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .fundCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 76, 58, 0.12);
+  }
+  .fundCard h3 {
+    margin: 0;
+  }
+  .fundCard p {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .fundLabels {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--colorPrimaryDark);
+  }
+  .fundTrack {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #d9ece4;
+  }
+  .fundFill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f4c3a, #1fb58f, #7cc4b4);
+    animation: fillBar 1.4s ease-out;
+  }
+  @keyframes fillBar {
+    from {
+      width: 0;
+    }
+  }
+  .fundButton {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 0.65rem 1.4rem;
+    border: 2px solid #1fb58f;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--colorPrimaryDark);
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .fundButton:hover {
+    border-color: transparent;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f4c3a, #1fb58f);
+  }
+  .waysSection {
+    padding: 4.5rem 0;
+    background: #ffffff;
+  }
+  .waysGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .wayCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border: 1px solid #d9ece4;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 76, 58, 0.1);
+  }
+  .wayCard h3 {
+    margin: 0;
+  }
+  .wayCard p {
+    margin: 0;
+  }
+  .wayButton {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+  .closingCta {
+    background: linear-gradient(135deg, #0f4c3a, #2f7d6d 55%, #1fb58f);
+  }
+  .closingCtaInner {
+    padding: 4.5rem 1.5rem;
+    text-align: center;
+    color: #ffffff;
+  }
+  .closingCtaInner h2 {
+    max-width: 26ch;
+    margin: 0 auto 0.75rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .closingCtaInner p {
+    max-width: 40rem;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+  .closingButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+  .ctaButtonLight,
+  .ctaButtonOutline {
+    display: inline-block;
+    padding: 0.8rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ctaButtonLight {
+    color: #0f4c3a;
+    background: #ffffff;
+  }
+  .ctaButtonOutline {
+    color: #ffffff;
+    border: 2px solid #ffffff;
+  }
+  .ctaButtonOutline:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  @media (max-width: 800px) {
+    .giveLayout {
+      grid-template-columns: 1fr;
+    }
+    .giveSection,
+    .fundsSection,
+    .waysSection {
+      padding: 3rem 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .whySection {
+      --waveHeight: 44px;
+      padding-bottom: 3rem;
+    }
+    .closingCtaInner {
+      padding: 3.5rem 1.5rem;
+    }
+    .closingButtons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fundFill {
+      animation: none;
+    }
+    .supportCard,
+    .giveButton,
+    .segmentOption span,
+    .amountOption span {
+      transition: none;
+    }
+  }
+</style>

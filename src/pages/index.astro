@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import introHeaderImage from '../assets/images/home/IntroHeader1.webp';
 import { getEventEntries, getTodaySortKey } from '../utils/eventPosters';
+import { donationFunds, getFundPercent } from '../data/donationFunds';
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -33,9 +34,9 @@ const nextEvent =
     (eventEntry) => eventEntry.sortKey !== '' && eventEntry.sortKey >= todaySortKey
   ) ?? null;
 
-const fundRaised = 17938;
-const fundGoal = 30000;
-const fundPercent = Math.round((fundRaised / fundGoal) * 100);
+const fundRaised = donationFunds.crisisLine.raised;
+const fundGoal = donationFunds.crisisLine.goal;
+const fundPercent = getFundPercent(donationFunds.crisisLine);
 
 const statCards = [
   {
