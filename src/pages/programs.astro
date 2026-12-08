@@ -1,0 +1,686 @@
+---
+import '@fontsource-variable/fraunces';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+interface ProgramDetail {
+  title: string;
+  text?: string;
+  href?: string;
+}
+
+interface Program {
+  id: string;
+  jumpLabel: string;
+  title: string;
+  eyebrow: string;
+  paragraphs: string[];
+  cardHeading: string;
+  details: ProgramDetail[];
+  cardFootnote?: string;
+  iconPaths: string;
+  buttonLabel?: string;
+  buttonHref?: string;
+}
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const intakeNoticeHref = `${baseUrl}/mock-notice/?from=intake`;
+const checkMarkPath = '<path d="m5 12 4 4L19 6"/>';
+
+const programs: Program[] = [
+  {
+    id: 'individual-therapy',
+    jumpLabel: 'Individual Therapy',
+    title: 'Individual Therapy',
+    eyebrow: 'One-on-One Care',
+    paragraphs: ['One-on-one sessions with our clinical team using two evidence-based approaches.'],
+    cardHeading: 'Our Approaches',
+    details: [
+      {
+        title: 'Cognitive Behavioral Therapy',
+        text: 'Short-term, commonly used for depression, anxiety, PTSD, and OCD. Research shows consistent results across age, race, socioeconomic status, and culture (APA, 2017).',
+      },
+      {
+        title: 'Dialectical Behavior Therapy',
+        text: 'Longer-term, built around balancing acceptance and change, used for borderline personality disorder, substance use disorders, depression, and other mood disorders.',
+      },
+    ],
+    iconPaths:
+      '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    buttonLabel: 'Request an appointment',
+    buttonHref: intakeNoticeHref,
+  },
+  {
+    id: 'group-therapy',
+    jumpLabel: 'Group Therapy',
+    title: 'Group Therapy',
+    eyebrow: 'Healing Together',
+    paragraphs: [
+      'Small groups of 5 to 12 people where the community itself is part of the care: a space to share experiences and build relationships with others who have lived through similar things.',
+    ],
+    cardHeading: 'Current Groups',
+    details: [{ title: 'Substance use recovery group' }, { title: 'Grief support group' }],
+    iconPaths:
+      '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    buttonLabel: 'Request an appointment',
+    buttonHref: intakeNoticeHref,
+  },
+  {
+    id: 'couples-family',
+    jumpLabel: 'Couples & Family',
+    title: 'Couples & Family Therapy',
+    eyebrow: 'Stronger Relationships',
+    paragraphs: [
+      'Talk therapy for couples and families that helps people communicate better, work through generational trauma, and build a more supportive environment at home.',
+    ],
+    cardHeading: 'What We Work On',
+    details: [
+      { title: 'Communicating more openly' },
+      { title: 'Working through generational trauma' },
+      { title: 'Building a more supportive home' },
+    ],
+    iconPaths:
+      '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    buttonLabel: 'Request an appointment',
+    buttonHref: intakeNoticeHref,
+  },
+  {
+    id: 'addiction-counseling',
+    jumpLabel: 'Addiction Counseling',
+    title: 'Addiction Counseling',
+    eyebrow: 'Recovery Support',
+    paragraphs: [
+      'A dedicated addiction counselor offers intervention, techniques, and strategies for people struggling with alcohol and drug use, a growing concern across reservations, including Wind River.',
+    ],
+    cardHeading: 'What This Includes',
+    details: [
+      { title: 'Substance abuse intervention' },
+      { title: 'Counseling with our addiction counselor' },
+      { title: 'Peer support through our substance use recovery group' },
+    ],
+    iconPaths:
+      '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/>',
+    buttonLabel: 'Request an appointment',
+    buttonHref: intakeNoticeHref,
+  },
+  {
+    id: 'crisis-line',
+    jumpLabel: 'Crisis Line',
+    title: 'Overnight Crisis Line',
+    eyebrow: 'After-Hours Support',
+    paragraphs: [
+      'When the office is closed and everyone else is asleep, someone is on the other end of the line, from 6 p.m. to 6 a.m. The line opens with the center in June 2027.',
+    ],
+    cardHeading: 'How to Reach Us',
+    details: [
+      { title: '6 p.m. to 6 a.m.', text: 'When the office is closed.' },
+      {
+        title: '(307) 555-0142',
+        text: 'Demonstration number. This is not a real or functional number.',
+      },
+      {
+        title: 'Call or text 988',
+        href: 'tel:988',
+        text: 'The national Suicide & Crisis Lifeline, available 24/7.',
+      },
+    ],
+    cardFootnote: 'This center is not an emergency service. In an emergency, call 911.',
+    iconPaths:
+      '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  },
+  {
+    id: 'community-outreach',
+    jumpLabel: 'Community Outreach',
+    title: 'Community Outreach',
+    eyebrow: 'Beyond the Office',
+    paragraphs: [
+      'Care does not stop at our front door. We hold monthly community events at the center or partner venues, visit schools once a semester for every grade from kindergarten through senior year, and offer mindfulness workshops.',
+      'Community-based interventions have been shown to build intrapersonal skills, address family issues, and improve overall mental health (Castillo, 2021).',
+    ],
+    cardHeading: 'Events & Activities',
+    details: [
+      { title: 'Mental Health Awareness 5K' },
+      { title: 'Free meals at guest speaker events' },
+      { title: 'Free mental health advice' },
+      { title: 'Ceremonies hosted by local community members' },
+    ],
+    iconPaths:
+      '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    buttonLabel: 'See upcoming events',
+    buttonHref: `${baseUrl}/news/`,
+  },
+];
+
+const gettingStartedSteps = [
+  {
+    title: 'Check eligibility',
+    description:
+      "Review the eligibility categories below, or contact our team if you're unsure.",
+  },
+  {
+    title: 'Reach out',
+    description:
+      "Send us a message or call our office. We'll help you find the right place to start.",
+  },
+  {
+    title: 'Meet your therapist',
+    description:
+      'Begin with a conversation about what you are looking for and the kind of support that fits.',
+  },
+];
+
+const eligibilityItems = [
+  'Children under 18 of an enrolled member, with services until age 19',
+  'Spouses of enrolled members, through the designated tribe',
+  "Non-Native women pregnant with an enrolled member's child, through six weeks postpartum",
+];
+---
+
+<BaseLayout title="Programs">
+  <PageHeader
+    title="Our Programs"
+    subtitle="Free counseling, recovery support, and community wellness programs for the Wind River community."
+    eyebrow="Care for the Whole Community"
+  />
+
+  <section class="introSection">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">What We Offer</p>
+        <h2 class="sectionHeading isCentered">Care That Meets You Where You Are</h2>
+        <p>
+          The center offers free, evidence-based counseling, substance abuse intervention, and
+          mindfulness workshops, on-site and throughout the community, with a focus on supporting
+          the whole community, not only individuals.
+        </p>
+      </div>
+      <nav class="jumpNav" aria-label="Program sections">
+        {
+          programs.map((program) => (
+            <a class="jumpLink" href={`#${program.id}`}>
+              {program.jumpLabel}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  {
+    programs.map((program, programIndex) => (
+      <section
+        class:list={['programSection', { isWhite: programIndex % 2 === 1 }]}
+        id={program.id}
+      >
+        <div class:list={['container', 'programLayout', { isReversed: programIndex % 2 === 1 }]}>
+          <div class="programText">
+            <div class="programIcon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={program.iconPaths}
+              />
+            </div>
+            <p class="eyebrow">{program.eyebrow}</p>
+            <h2 class="sectionHeading">{program.title}</h2>
+            {program.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {
+              program.buttonLabel && program.buttonHref && (
+                <a class="buttonPrimary" href={program.buttonHref}>
+                  {program.buttonLabel}
+                </a>
+              )
+            }
+          </div>
+          <div class="programCard">
+            <h3>{program.cardHeading}</h3>
+            <ul class="programDetails">
+              {
+                program.details.map((detail) => (
+                  <li class="detailItem">
+                    <span class="checkBadge">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        set:html={checkMarkPath}
+                      />
+                    </span>
+                    <div>
+                      {detail.href ? (
+                        <a class="detailTitle" href={detail.href}>
+                          {detail.title}
+                        </a>
+                      ) : (
+                        <p class="detailTitle">{detail.title}</p>
+                      )}
+                      {detail.text && <p class="detailText">{detail.text}</p>}
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+            {program.cardFootnote && <p class="cardFootnote">{program.cardFootnote}</p>}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="stepsSection">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">Getting Started</p>
+        <h2 class="sectionHeading isCentered">How to Get Started</h2>
+      </div>
+      <div class="stepsGrid">
+        {
+          gettingStartedSteps.map((step, stepIndex) => (
+            <article class="stepCard">
+              <span class="stepNumber">{stepIndex + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="stepsAction">
+        <a class="buttonPrimary" href={`${baseUrl}/contact/`}>Contact our team</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="eligibilitySection">
+    <div class="container eligibilityInner">
+      <h2 class="sectionHeading isCentered">Who Can Receive Services</h2>
+      <p class="eligibilityIntro">
+        Our services are free to enrolled members of federally recognized tribes. Eligibility also
+        extends to:
+      </p>
+      <ul class="eligibilityList">
+        {
+          eligibilityItems.map((eligibilityItem) => (
+            <li>
+              <span class="checkBadge">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  set:html={checkMarkPath}
+                />
+              </span>
+              <span>{eligibilityItem}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="eligibilityLink">
+        <a href="https://www.ihs.gov/dbh/" target="_blank" rel="noopener noreferrer">
+          Learn more about IHS behavioral health
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="closingCta">
+    <div class="closingCtaInner">
+      <h2>Ready to take the first step?</h2>
+      <p>Reach out to our team to ask questions, check eligibility, or find the program that fits.</p>
+      <div class="closingButtons">
+        <a class="ctaButtonLight" href={`${baseUrl}/get-help/`}>Get Help</a>
+        <a class="ctaButtonOutline" href={`${baseUrl}/contact/`}>Contact Us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  :global(main:has(.closingCta) + .siteFooter) {
+    margin-top: 0;
+  }
+  .eyebrow {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--colorPrimaryDark);
+  }
+  .sectionHeading {
+    margin: 0 0 1rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--colorPrimaryDark);
+  }
+  .sectionHeading::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 0.8rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1fb58f, #7cc4b4);
+  }
+  .sectionHeading.isCentered {
+    text-align: center;
+  }
+  .sectionHeading.isCentered::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sectionIntro {
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+  .sectionIntro p:last-child {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .introSection {
+    --waveHeight: 64px;
+    margin-top: calc(var(--waveHeight) * -1);
+    padding: calc(3.5rem + var(--waveHeight)) 0 3.5rem;
+    background: #ffffff;
+  }
+  .introSection .sectionIntro {
+    margin-bottom: 1.75rem;
+  }
+  .jumpNav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .jumpLink {
+    padding: 0.5rem 1.1rem;
+    border: 1px solid #bfdacf;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--colorPrimaryDark);
+    background: #ffffff;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .jumpLink:hover {
+    border-color: transparent;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f4c3a, #1fb58f);
+  }
+  .programSection {
+    padding: 4.5rem 0;
+    scroll-margin-top: 4.5rem;
+    background: var(--colorSurface);
+  }
+  .programSection.isWhite {
+    background: #ffffff;
+  }
+  .programLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 4.5rem);
+  }
+  .programLayout.isReversed .programText {
+    order: 2;
+  }
+  .programIcon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1rem;
+    border-radius: 14px;
+    color: #ffffff;
+    background: linear-gradient(160deg, #0f4c3a, #1fb58f);
+  }
+  .programIcon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .programText > p:not(.eyebrow) {
+    margin: 0 0 1rem;
+  }
+  .programText .buttonPrimary {
+    margin-top: 0.5rem;
+  }
+  .programCard {
+    min-width: 0;
+    padding: 2rem;
+    border: 1px solid #d9ece4;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 76, 58, 0.12);
+  }
+  .programSection.isWhite .programCard {
+    background: var(--colorSurface);
+  }
+  .programCard h3 {
+    margin: 0 0 1rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.35rem;
+    color: #0d2f27;
+  }
+  .programDetails {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .detailItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid #e3f1ea;
+  }
+  .detailItem:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+  .detailTitle {
+    margin: 0;
+    font-weight: 700;
+    color: #0d2f27;
+  }
+  a.detailTitle {
+    display: inline-block;
+    color: var(--colorPrimaryDark);
+    text-decoration: underline;
+  }
+  .detailText {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    color: var(--colorMuted);
+  }
+  .checkBadge {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-top: 0.05rem;
+    border-radius: 50%;
+    color: #ffffff;
+    background: #1fb58f;
+  }
+  .checkBadge svg {
+    width: 15px;
+    height: 15px;
+  }
+  .cardFootnote {
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid #d9ece4;
+    font-size: 0.85rem;
+    color: var(--colorMuted);
+  }
+  .stepsSection {
+    padding: 4.5rem 0;
+    background: var(--colorSurface);
+  }
+  .stepsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .stepCard {
+    padding: 1.75rem;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 76, 58, 0.12);
+  }
+  .stepNumber {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0.9rem;
+    border-radius: 50%;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(160deg, #0f4c3a, #1fb58f);
+  }
+  .stepCard h3 {
+    margin: 0 0 0.5rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.3rem;
+    color: #0d2f27;
+  }
+  .stepCard p {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .stepsAction {
+    margin: 2rem 0 0;
+    text-align: center;
+  }
+  .eligibilitySection {
+    padding: 4.5rem 0;
+    background: #ffffff;
+  }
+  .eligibilityInner {
+    max-width: 44rem;
+  }
+  .eligibilityIntro {
+    margin: 1.5rem 0 1rem;
+    text-align: center;
+  }
+  .eligibilityList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .eligibilityList li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: var(--colorSurface);
+    box-shadow: 0 4px 14px rgba(15, 76, 58, 0.08);
+  }
+  .eligibilityLink {
+    margin: 1.5rem 0 0;
+    text-align: center;
+  }
+  .closingCta {
+    background: linear-gradient(135deg, #0f4c3a, #2f7d6d 55%, #1fb58f);
+  }
+  .closingCtaInner {
+    padding: 4.5rem 1.5rem;
+    text-align: center;
+    color: #ffffff;
+  }
+  .closingCtaInner h2 {
+    max-width: 26ch;
+    margin: 0 auto 0.75rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .closingCtaInner p {
+    max-width: 40rem;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+  .closingButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+  .ctaButtonLight,
+  .ctaButtonOutline {
+    display: inline-block;
+    padding: 0.8rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ctaButtonLight {
+    color: #0f4c3a;
+    background: #ffffff;
+  }
+  .ctaButtonOutline {
+    color: #ffffff;
+    border: 2px solid #ffffff;
+  }
+  .ctaButtonOutline:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  @media (max-width: 800px) {
+    .programLayout {
+      grid-template-columns: 1fr;
+    }
+    .programLayout.isReversed .programText {
+      order: 0;
+    }
+    .programSection,
+    .stepsSection,
+    .eligibilitySection {
+      padding: 3rem 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .introSection {
+      --waveHeight: 44px;
+      padding-bottom: 2.5rem;
+    }
+    .programCard {
+      padding: 1.4rem;
+    }
+    .closingCtaInner {
+      padding: 3.5rem 1.5rem;
+    }
+    .closingButtons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jumpLink {
+      transition: none;
+    }
+  }
+</style>
