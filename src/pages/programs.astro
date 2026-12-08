@@ -1,5 +1,7 @@
 ---
 import '@fontsource-variable/fraunces';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 
@@ -26,6 +28,19 @@ interface Program {
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 const intakeNoticeHref = `${baseUrl}/mock-notice/?from=intake`;
 const checkMarkPath = '<path d="m5 12 4 4L19 6"/>';
+
+const programImageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/images/programs/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true }
+);
+
+const findProgramImage = (programId: string) => {
+  const matchingEntry = Object.entries(programImageModules).find(([filePath]) => {
+    const fileName = filePath.split('/').pop() ?? '';
+    return fileName.replace(/\.[^.]+$/, '').toLowerCase() === programId;
+  });
+  return matchingEntry ? matchingEntry[1].default : null;
+};
 
 const programs: Program[] = [
   {
@@ -109,7 +124,7 @@ const programs: Program[] = [
     title: 'Overnight Crisis Line',
     eyebrow: 'After-Hours Support',
     paragraphs: [
-      'When the office is closed and everyone else is asleep, someone is on the other end of the line, from 6 p.m. to 6 a.m. The line opens with the center in June 2027.',
+      'When the office is closed and everyone else is asleep, someone is on the other end of the line, from 6 p.m. to 6 a.m. The line opens in June 2027.',
     ],
     cardHeading: 'How to Reach Us',
     details: [
@@ -150,6 +165,11 @@ const programs: Program[] = [
     buttonHref: `${baseUrl}/news/`,
   },
 ];
+
+const programsWithImages = programs.map((program) => ({
+  ...program,
+  image: findProgramImage(program.id),
+}));
 
 const gettingStartedSteps = [
   {
@@ -196,7 +216,7 @@ const eligibilityItems = [
       </div>
       <nav class="jumpNav" aria-label="Program sections">
         {
-          programs.map((program) => (
+          programsWithImages.map((program) => (
             <a class="jumpLink" href={`#${program.id}`}>
               {program.jumpLabel}
             </a>
@@ -207,7 +227,7 @@ const eligibilityItems = [
   </section>
 
   {
-    programs.map((program, programIndex) => (
+    programsWithImages.map((program, programIndex) => (
       <section
         class:list={['programSection', { isWhite: programIndex % 2 === 1 }]}
         id={program.id}
@@ -237,39 +257,53 @@ const eligibilityItems = [
               )
             }
           </div>
-          <div class="programCard">
-            <h3>{program.cardHeading}</h3>
-            <ul class="programDetails">
-              {
-                program.details.map((detail) => (
-                  <li class="detailItem">
-                    <span class="checkBadge">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="3"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                        set:html={checkMarkPath}
-                      />
-                    </span>
-                    <div>
-                      {detail.href ? (
-                        <a class="detailTitle" href={detail.href}>
-                          {detail.title}
-                        </a>
-                      ) : (
-                        <p class="detailTitle">{detail.title}</p>
-                      )}
-                      {detail.text && <p class="detailText">{detail.text}</p>}
-                    </div>
-                  </li>
-                ))
-              }
-            </ul>
-            {program.cardFootnote && <p class="cardFootnote">{program.cardFootnote}</p>}
+          <div class="programVisual">
+            {
+              program.image && (
+                <Image
+                  src={program.image}
+                  alt=""
+                  class="programImage"
+                  widths={[480, 800, 1100]}
+                  sizes="(max-width: 800px) 100vw, 520px"
+                  loading="lazy"
+                />
+              )
+            }
+            <div class="programCard">
+              <h3>{program.cardHeading}</h3>
+              <ul class="programDetails">
+                {
+                  program.details.map((detail) => (
+                    <li class="detailItem">
+                      <span class="checkBadge">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          set:html={checkMarkPath}
+                        />
+                      </span>
+                      <div>
+                        {detail.href ? (
+                          <a class="detailTitle" href={detail.href}>
+                            {detail.title}
+                          </a>
+                        ) : (
+                          <p class="detailTitle">{detail.title}</p>
+                        )}
+                        {detail.text && <p class="detailText">{detail.text}</p>}
+                      </div>
+                    </li>
+                  ))
+                }
+              </ul>
+              {program.cardFootnote && <p class="cardFootnote">{program.cardFootnote}</p>}
+            </div>
           </div>
         </div>
       </section>
@@ -280,7 +314,7 @@ const eligibilityItems = [
     <div class="container">
       <div class="sectionIntro">
         <p class="eyebrow">Getting Started</p>
-        <h2 class="sectionHeading isCentered">How to Get Started</h2>
+        <h2 class="sectionHeading isCentered isLight">How to Get Started</h2>
       </div>
       <div class="stepsGrid">
         {
@@ -294,7 +328,7 @@ const eligibilityItems = [
         }
       </div>
       <p class="stepsAction">
-        <a class="buttonPrimary" href={`${baseUrl}/contact/`}>Contact our team</a>
+        <a class="ctaButtonLight" href={`${baseUrl}/contact/`}>Contact our team</a>
       </p>
     </div>
   </section>
@@ -347,6 +381,32 @@ const eligibilityItems = [
   </section>
 </BaseLayout>
 
+<script>
+  const revealTargets = document.querySelectorAll<HTMLElement>(
+    '.programText, .programVisual, .stepCard'
+  );
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver(
+      (observedEntries, activeObserver) => {
+        observedEntries.forEach((observedEntry) => {
+          if (observedEntry.isIntersecting) {
+            observedEntry.target.classList.remove('revealPending');
+            activeObserver.unobserve(observedEntry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealTargets.forEach((revealTarget) => {
+      revealTarget.classList.add('revealPending');
+      revealObserver.observe(revealTarget);
+    });
+  }
+</script>
+
 <style>
   :global(main:has(.closingCta) + .siteFooter) {
     margin-top: 0;
@@ -383,6 +443,9 @@ const eligibilityItems = [
     margin-left: auto;
     margin-right: auto;
   }
+  .sectionHeading.isLight {
+    color: #ffffff;
+  }
   .sectionIntro {
     max-width: 700px;
     margin: 0 auto 2.5rem;
@@ -396,7 +459,7 @@ const eligibilityItems = [
     --waveHeight: 64px;
     margin-top: calc(var(--waveHeight) * -1);
     padding: calc(3.5rem + var(--waveHeight)) 0 3.5rem;
-    background: #ffffff;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 60%, var(--colorSurface) 100%);
   }
   .introSection .sectionIntro {
     margin-bottom: 1.75rem;
@@ -424,12 +487,48 @@ const eligibilityItems = [
     background: linear-gradient(135deg, #0f4c3a, #1fb58f);
   }
   .programSection {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     padding: 4.5rem 0;
     scroll-margin-top: 4.5rem;
     background: var(--colorSurface);
   }
   .programSection.isWhite {
     background: #ffffff;
+  }
+  .programSection::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -140px;
+    right: -110px;
+    width: 340px;
+    height: 340px;
+    border: 2px solid rgba(31, 181, 143, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .programSection::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    bottom: 48px;
+    left: 5%;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(124, 196, 180, 0.35);
+    pointer-events: none;
+  }
+  .programSection.isWhite::before {
+    right: auto;
+    left: -110px;
+  }
+  .programSection.isWhite::after {
+    left: auto;
+    right: 6%;
+    background: rgba(15, 76, 58, 0.12);
   }
   .programLayout {
     display: grid;
@@ -440,6 +539,18 @@ const eligibilityItems = [
   .programLayout.isReversed .programText {
     order: 2;
   }
+  .programText,
+  .programVisual,
+  .stepCard {
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .programVisual {
+    min-width: 0;
+  }
+  .revealPending {
+    opacity: 0;
+    transform: translateY(28px);
+  }
   .programIcon {
     display: grid;
     place-items: center;
@@ -449,6 +560,7 @@ const eligibilityItems = [
     border-radius: 14px;
     color: #ffffff;
     background: linear-gradient(160deg, #0f4c3a, #1fb58f);
+    box-shadow: 0 8px 18px rgba(15, 76, 58, 0.3);
   }
   .programIcon svg {
     width: 26px;
@@ -460,16 +572,35 @@ const eligibilityItems = [
   .programText .buttonPrimary {
     margin-top: 0.5rem;
   }
+  .programImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 1.25rem;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 18px 40px rgba(15, 76, 58, 0.25);
+  }
   .programCard {
     min-width: 0;
     padding: 2rem;
-    border: 1px solid #d9ece4;
+    border: 2px solid transparent;
     border-radius: 18px;
-    background: #ffffff;
+    background:
+      linear-gradient(#ffffff, #ffffff) padding-box,
+      linear-gradient(135deg, #0f4c3a, #1fb58f, #7cc4b4) border-box;
     box-shadow: 0 8px 24px rgba(15, 76, 58, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .programCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(15, 76, 58, 0.2);
   }
   .programSection.isWhite .programCard {
-    background: var(--colorSurface);
+    background:
+      linear-gradient(var(--colorSurface), var(--colorSurface)) padding-box,
+      linear-gradient(135deg, #0f4c3a, #1fb58f, #7cc4b4) border-box;
   }
   .programCard h3 {
     margin: 0 0 1rem;
@@ -531,8 +662,39 @@ const eligibilityItems = [
     color: var(--colorMuted);
   }
   .stepsSection {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     padding: 4.5rem 0;
-    background: var(--colorSurface);
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f4c3a, #2f7d6d);
+  }
+  .stepsSection::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -120px;
+    left: -90px;
+    width: 300px;
+    height: 300px;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .stepsSection::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 7%;
+    bottom: 40px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(185, 245, 221, 0.18);
+    pointer-events: none;
+  }
+  .stepsSection .eyebrow {
+    color: #b9f5dd;
   }
   .stepsGrid {
     display: grid;
@@ -541,9 +703,9 @@ const eligibilityItems = [
   }
   .stepCard {
     padding: 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 18px;
-    background: #ffffff;
-    box-shadow: 0 8px 24px rgba(15, 76, 58, 0.12);
+    background: rgba(255, 255, 255, 0.08);
   }
   .stepNumber {
     display: grid;
@@ -555,18 +717,18 @@ const eligibilityItems = [
     font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
     font-size: 1.3rem;
     font-weight: 700;
-    color: #ffffff;
-    background: linear-gradient(160deg, #0f4c3a, #1fb58f);
+    color: #0f4c3a;
+    background: #b9f5dd;
   }
   .stepCard h3 {
     margin: 0 0 0.5rem;
     font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
     font-size: 1.3rem;
-    color: #0d2f27;
+    color: #ffffff;
   }
   .stepCard p {
     margin: 0;
-    color: var(--colorMuted);
+    color: rgba(255, 255, 255, 0.88);
   }
   .stepsAction {
     margin: 2rem 0 0;
@@ -667,6 +829,16 @@ const eligibilityItems = [
       --waveHeight: 44px;
       padding-bottom: 2.5rem;
     }
+    .programSection::before {
+      top: -100px;
+      right: -90px;
+      width: 220px;
+      height: 220px;
+    }
+    .programSection.isWhite::before {
+      right: auto;
+      left: -90px;
+    }
     .programCard {
       padding: 1.4rem;
     }
@@ -679,7 +851,11 @@ const eligibilityItems = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .jumpLink {
+    .jumpLink,
+    .programText,
+    .programVisual,
+    .stepCard,
+    .programCard {
       transition: none;
     }
   }

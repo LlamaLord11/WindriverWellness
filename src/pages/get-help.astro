@@ -1,0 +1,974 @@
+---
+import '@fontsource-variable/fraunces';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CrisisStrip from '../components/CrisisStrip.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const intakeNoticeHref = `${baseUrl}/mock-notice/?from=intake`;
+const checkMarkPath = '<path d="m5 12 4 4L19 6"/>';
+
+const getHelpImageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/images/get-help/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true }
+);
+
+const findGetHelpImage = (imageName: string) => {
+  const matchingEntry = Object.entries(getHelpImageModules).find(([filePath]) => {
+    const fileName = filePath.split('/').pop() ?? '';
+    return fileName.replace(/\.[^.]+$/, '').toLowerCase() === imageName;
+  });
+  return matchingEntry ? matchingEntry[1].default : null;
+};
+
+const expectImage = findGetHelpImage('get-help');
+
+const callExpectations = [
+  {
+    title: 'Someone answers',
+    description: 'A real person, not a phone menu.',
+  },
+  {
+    title: 'No judgment, no paperwork',
+    description: "You don't need to be a client, and you don't have to share more than you want to.",
+  },
+  {
+    title: 'A next step',
+    description: "If you'd like one, we'll help connect you to daytime care.",
+  },
+];
+
+const reachCards = [
+  {
+    title: 'Send a message',
+    description:
+      'Write to us whenever it suits you. A member of our team will reply during office hours.',
+    buttonLabel: 'Contact us',
+    buttonHref: `${baseUrl}/contact/`,
+    iconPaths:
+      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  },
+  {
+    title: 'Request an appointment',
+    description:
+      'Start the intake process online. You do not need a referral or a diagnosis to begin.',
+    buttonLabel: 'Request an appointment',
+    buttonHref: intakeNoticeHref,
+    iconPaths:
+      '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  },
+];
+
+const expectationSteps = [
+  {
+    title: 'Reach out',
+    description: 'Send a message or request an appointment. No referral or diagnosis is needed.',
+  },
+  {
+    title: 'A first conversation',
+    description:
+      "A member of our team learns what you're looking for and answers your questions.",
+  },
+  {
+    title: 'Meet your therapist',
+    description: 'You are matched with a clinician and a program that fit what you need.',
+  },
+  {
+    title: 'Begin at your own pace',
+    description: 'Sessions are free, and you can change your approach at any time.',
+  },
+];
+
+const supportLinks = [
+  { label: 'Individual Therapy', id: 'individual-therapy' },
+  { label: 'Group Therapy', id: 'group-therapy' },
+  { label: 'Couples & Family', id: 'couples-family' },
+  { label: 'Addiction Counseling', id: 'addiction-counseling' },
+  { label: 'Overnight Crisis Line', id: 'crisis-line' },
+  { label: 'Community Outreach', id: 'community-outreach' },
+];
+
+const eligibilityItems = [
+  'Children under 18 of an enrolled member, with services until age 19',
+  'Spouses of enrolled members, through the designated tribe',
+  "Non-Native women pregnant with an enrolled member's child, through six weeks postpartum",
+];
+
+const frequentQuestions = [
+  {
+    question: 'Is it really free?',
+    answer:
+      'Yes, for eligible members. Services are funded in part by Indian Health Service and by community donations.',
+  },
+  {
+    question: 'Do I need a referral?',
+    answer: 'No. You can reach out to us directly.',
+  },
+  {
+    question: "What if I'm not sure I need therapy?",
+    answer:
+      "A first conversation doesn't commit you to anything. Our team can help you decide what, if anything, would be useful.",
+  },
+  {
+    question: 'Is what I share private?',
+    answer:
+      'Yes. What you share is kept private, within the standard legal limits on confidentiality that your therapist will explain at your first visit.',
+  },
+  {
+    question: 'Who can call the overnight line?',
+    answer:
+      'Anyone in the Wind River community. You do not need to be a client or an enrolled member.',
+  },
+  {
+    question: 'Is the overnight line the same as 988?',
+    answer:
+      'No. 988 is a national line available around the clock. Ours is a local line available overnight. Either is a good choice, and you can use both.',
+  },
+  {
+    question: 'What if I need help before the line opens?',
+    answer:
+      'The overnight line opens in June 2027. Until then, our daytime services are open, and you can call or text 988 at any hour.',
+  },
+    {
+    question: 'Is the center open now?',
+    answer:
+      'Yes. The center is open and our daytime programs are available now. The overnight crisis line is the one service that has not started yet, and it opens in June 2027.',
+  },
+];
+---
+
+<BaseLayout title="Get Help">
+  <PageHeader
+    title="Get Help"
+    subtitle="Free counseling and support for the Wind River community, including a line that answers when the office is closed."
+    eyebrow="You Don't Have to Do This Alone"
+  />
+
+  <section class="stripWrap">
+    <div class="container">
+      <div class="heroActions">
+        <a class="buttonPrimary" href="#crisis-line">Overnight Crisis Line</a>
+        <a class="ctaButtonGhost" href={intakeNoticeHref}>Request an appointment</a>
+      </div>
+    </div>
+    <CrisisStrip />
+  </section>
+
+  <section class="crisisBand" id="crisis-line">
+    <div class="container crisisLayout">
+      <div class="crisisMain">
+        <div class="crisisIcon">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+            ></path>
+          </svg>
+        </div>
+        <p class="eyebrow isLight">6 p.m. to 6 a.m., Every Night</p>
+        <h2 class="crisisHeading">When the office is closed, someone is still there.</h2>
+        <p>
+          Hard moments don't keep office hours. Our overnight line connects you with a trained
+          person who will listen, help you think through the next few hours, and point you toward
+          ongoing care when you're ready. You don't have to be in an emergency to call. Feeling
+          overwhelmed, alone, or unable to sleep is reason enough.
+        </p>
+        <p class="crisisNumber">(307) 555-0142</p>
+        <p class="crisisNote">
+          Demonstration number. This is not a real or functional number.
+        </p>
+        <p class="crisisOpening">
+          The overnight line opens in June 2027. Until then, our daytime services are open, and you can call or text <a href="tel:988">988</a> at any hour.
+        </p>
+      </div>
+      <div class="crisisSide">
+        <h3>What to expect on a call</h3>
+        <ul class="callList">
+          {
+            callExpectations.map((callExpectation) => (
+              <li class="callItem">
+                <span class="checkBadge">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    set:html={checkMarkPath}
+                  />
+                </span>
+                <div>
+                  <p class="callTitle">{callExpectation.title}</p>
+                  <p class="callText">{callExpectation.description}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="crisisFootnote">
+          This center is not an emergency service. In an emergency, call 911.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reachSection">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">Daytime Support</p>
+        <h2 class="sectionHeading isCentered">Other Ways to Reach Us</h2>
+        <p>
+          Our office is open Monday to Friday, 8 a.m. to 5 p.m. Choose whichever feels easiest.
+        </p>
+      </div>
+      <div class="reachGrid">
+        {
+          reachCards.map((reachCard) => (
+            <article class="reachCard">
+              <div class="reachIcon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  set:html={reachCard.iconPaths}
+                />
+              </div>
+              <h3>{reachCard.title}</h3>
+              <p>{reachCard.description}</p>
+              <a class="buttonPrimary" href={reachCard.buttonHref}>
+                {reachCard.buttonLabel}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="expectSection">
+    <div class="container expectLayout">
+      <div class="expectSteps">
+        <p class="eyebrow">What to Expect</p>
+        <h2 class="sectionHeading">Getting Started, Step by Step</h2>
+        <ol class="stepList">
+          {
+            expectationSteps.map((expectationStep, stepIndex) => (
+              <li class="stepItem">
+                <span class="stepNumber">{stepIndex + 1}</span>
+                <div>
+                  <h3>{expectationStep.title}</h3>
+                  <p>{expectationStep.description}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      {
+        expectImage && (
+          <div class="expectVisual">
+            <Image
+              src={expectImage}
+              alt=""
+              class="expectImage"
+              widths={[480, 800, 1100]}
+              sizes="(max-width: 800px) 100vw, 520px"
+              loading="lazy"
+            />
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="supportSection">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">Find the Right Support</p>
+        <h2 class="sectionHeading isCentered">Not Sure Where to Start?</h2>
+        <p>Here is what we offer. You can explore any of it before you reach out.</p>
+      </div>
+      <nav class="supportNav" aria-label="Programs">
+        {
+          supportLinks.map((supportLink) => (
+            <a class="supportLink" href={`${baseUrl}/programs/#${supportLink.id}`}>
+              {supportLink.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <section class="eligibilitySection">
+    <div class="container eligibilityInner">
+      <h2 class="sectionHeading isCentered">Who Can Receive Services</h2>
+      <p class="eligibilityIntro">
+        Counseling services are free to enrolled members of federally recognized tribes.
+        Eligibility also extends to:
+      </p>
+      <ul class="eligibilityList">
+        {
+          eligibilityItems.map((eligibilityItem) => (
+            <li>
+              <span class="checkBadge">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  set:html={checkMarkPath}
+                />
+              </span>
+              <span>{eligibilityItem}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="eligibilityNote">
+        The overnight crisis line is open to everyone in the Wind River community, whether or not
+        you are enrolled.
+      </p>
+      <p class="eligibilityLink">
+        <a href="https://www.ihs.gov/dbh/" target="_blank" rel="noopener noreferrer">
+          Learn more about IHS behavioral health
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="faqSection">
+    <div class="container faqInner">
+      <div class="sectionIntro">
+        <p class="eyebrow">Common Questions</p>
+        <h2 class="sectionHeading isCentered">Before You Reach Out</h2>
+      </div>
+      <div class="faqList">
+        {
+          frequentQuestions.map((frequentQuestion) => (
+            <details class="faqItem">
+              <summary>{frequentQuestion.question}</summary>
+              <p>{frequentQuestion.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="closingCta">
+    <div class="closingCtaInner">
+      <h2>Ready when you are.</h2>
+      <p>
+        Whether it's a conversation, an appointment, or a call in the middle of the night, we're
+        here.
+      </p>
+      <div class="closingButtons">
+        <a class="ctaButtonLight" href={intakeNoticeHref}>Request an appointment</a>
+        <a class="ctaButtonOutline" href={`${baseUrl}/contact/`}>Contact Us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const revealTargets = document.querySelectorAll<HTMLElement>(
+    '.crisisMain, .crisisSide, .reachCard, .stepItem, .expectVisual, .faqItem'
+  );
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver(
+      (observedEntries, activeObserver) => {
+        observedEntries.forEach((observedEntry) => {
+          if (observedEntry.isIntersecting) {
+            observedEntry.target.classList.remove('revealPending');
+            activeObserver.unobserve(observedEntry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealTargets.forEach((revealTarget) => {
+      revealTarget.classList.add('revealPending');
+      revealObserver.observe(revealTarget);
+    });
+  }
+</script>
+
+<style>
+  :global(main:has(.closingCta) + .siteFooter) {
+    margin-top: 0;
+  }
+  .eyebrow {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--colorPrimaryDark);
+  }
+  .eyebrow.isLight {
+    color: #b9f5dd;
+  }
+  .sectionHeading {
+    margin: 0 0 1rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--colorPrimaryDark);
+  }
+  .sectionHeading::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 0.8rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1fb58f, #7cc4b4);
+  }
+  .sectionHeading.isCentered {
+    text-align: center;
+  }
+  .sectionHeading.isCentered::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sectionIntro {
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+  .sectionIntro p:last-child {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .stripWrap {
+    --waveHeight: 64px;
+    margin-top: calc(var(--waveHeight) * -1);
+    padding-top: calc(2rem + var(--waveHeight));
+    background: #ffffff;
+  }
+  .heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .ctaButtonGhost {
+    display: inline-block;
+    padding: 0.8rem 1.75rem;
+    border: 2px solid #0f4c3a;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #0f4c3a;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .ctaButtonGhost:hover {
+    color: #ffffff;
+    background: #0f4c3a;
+  }
+  .crisisBand {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 5rem 0;
+    scroll-margin-top: 4.5rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0b3a2d, #0f4c3a 45%, #2f7d6d);
+  }
+  .crisisBand::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -160px;
+    right: -120px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(185, 245, 221, 0.28), rgba(185, 245, 221, 0) 70%);
+    pointer-events: none;
+  }
+  .crisisBand::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    bottom: -110px;
+    left: -90px;
+    width: 320px;
+    height: 320px;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .crisisLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 4.5rem);
+  }
+  .crisisIcon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1.25rem;
+    border-radius: 18px;
+    color: #0f4c3a;
+    background: #b9f5dd;
+    box-shadow: 0 0 0 8px rgba(185, 245, 221, 0.18);
+  }
+  .crisisIcon svg {
+    width: 32px;
+    height: 32px;
+  }
+  .crisisHeading {
+    margin: 0 0 1rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+  .crisisMain p {
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .crisisMain > p:not(.eyebrow) {
+    margin: 0 0 1rem;
+  }
+  .crisisMain .crisisNumber {
+    margin: 1.5rem 0 0.25rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .crisisMain .crisisNote {
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .crisisOpening {
+    padding: 0.9rem 1.1rem;
+    border-left: 4px solid #b9f5dd;
+    border-radius: 0 12px 12px 0;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .crisisOpening a {
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: underline;
+  }
+  .crisisSide {
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  }
+  .crisisSide h3 {
+    margin: 0 0 1.25rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.4rem;
+    color: #ffffff;
+  }
+  .callList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .callItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .callItem:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+  .callTitle {
+    margin: 0;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .callText {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .crisisFootnote {
+    margin: 1.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .checkBadge {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-top: 0.05rem;
+    border-radius: 50%;
+    color: #ffffff;
+    background: #1fb58f;
+  }
+  .checkBadge svg {
+    width: 15px;
+    height: 15px;
+  }
+  .reachSection {
+    padding: 4.5rem 0;
+    background: var(--colorSurface);
+  }
+  .reachGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+  .reachCard {
+    padding: 2rem;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    background:
+      linear-gradient(#ffffff, #ffffff) padding-box,
+      linear-gradient(135deg, #0f4c3a, #1fb58f, #7cc4b4) border-box;
+    box-shadow: 0 8px 24px rgba(15, 76, 58, 0.12);
+    transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.25s ease;
+  }
+  .reachCard:hover {
+    box-shadow: 0 14px 32px rgba(15, 76, 58, 0.2);
+  }
+  .reachIcon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1rem;
+    border-radius: 14px;
+    color: #ffffff;
+    background: linear-gradient(160deg, #0f4c3a, #1fb58f);
+    box-shadow: 0 8px 18px rgba(15, 76, 58, 0.3);
+  }
+  .reachIcon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .reachCard h3 {
+    margin: 0 0 0.5rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.35rem;
+    color: #0d2f27;
+  }
+  .reachCard p {
+    margin: 0 0 1.25rem;
+    color: var(--colorMuted);
+  }
+  .expectSection {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 4.5rem 0;
+    background: #ffffff;
+  }
+  .expectSection::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -130px;
+    left: -100px;
+    width: 320px;
+    height: 320px;
+    border: 2px solid rgba(31, 181, 143, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .expectLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 4.5rem);
+  }
+  .expectLayout:has(.expectVisual) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .stepList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stepItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .stepNumber {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(160deg, #0f4c3a, #1fb58f);
+    box-shadow: 0 6px 14px rgba(15, 76, 58, 0.25);
+  }
+  .stepItem h3 {
+    margin: 0 0 0.25rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.25rem;
+    color: #0d2f27;
+  }
+  .stepItem p {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .expectVisual {
+    min-width: 0;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .expectImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 18px 40px rgba(15, 76, 58, 0.25);
+  }
+  .supportSection {
+    padding: 4.5rem 0;
+    background: linear-gradient(180deg, var(--colorSurface), #ffffff);
+  }
+  .supportNav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .supportLink {
+    padding: 0.55rem 1.2rem;
+    border: 1px solid #bfdacf;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--colorPrimaryDark);
+    background: #ffffff;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .supportLink:hover {
+    border-color: transparent;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f4c3a, #1fb58f);
+  }
+  .eligibilitySection {
+    padding: 4.5rem 0;
+    background: #ffffff;
+  }
+  .eligibilityInner {
+    max-width: 44rem;
+  }
+  .eligibilityIntro {
+    margin: 1.5rem 0 1rem;
+    text-align: center;
+  }
+  .eligibilityList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .eligibilityList li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: var(--colorSurface);
+    box-shadow: 0 4px 14px rgba(15, 76, 58, 0.08);
+  }
+  .eligibilityNote {
+    margin: 1.25rem 0 0;
+    padding: 0.9rem 1.1rem;
+    border-left: 4px solid #1fb58f;
+    border-radius: 0 12px 12px 0;
+    background: var(--colorSurface);
+  }
+  .eligibilityLink {
+    margin: 1.5rem 0 0;
+    text-align: center;
+  }
+  .faqSection {
+    padding: 4.5rem 0;
+    background: var(--colorSurface);
+  }
+  .faqInner {
+    max-width: 46rem;
+  }
+  .faqList {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .faqItem {
+    border: 1px solid #d3e6dd;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 76, 58, 0.06);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .faqItem summary {
+    position: relative;
+    padding: 1.1rem 3rem 1.1rem 1.25rem;
+    font-weight: 700;
+    color: #0d2f27;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faqItem summary::-webkit-details-marker {
+    display: none;
+  }
+  .faqItem summary::after {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    right: 1.25rem;
+    transform: translateY(-50%);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1fb58f;
+  }
+  .faqItem[open] summary::after {
+    content: '\2212';
+  }
+  .faqItem p {
+    margin: 0;
+    padding: 0 1.25rem 1.25rem;
+    color: var(--colorMuted);
+  }
+  .revealPending {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .closingCta {
+    background: linear-gradient(135deg, #0f4c3a, #2f7d6d 55%, #1fb58f);
+  }
+  .closingCtaInner {
+    padding: 4.5rem 1.5rem;
+    text-align: center;
+    color: #ffffff;
+  }
+  .closingCtaInner h2 {
+    max-width: 26ch;
+    margin: 0 auto 0.75rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .closingCtaInner p {
+    max-width: 40rem;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+  .closingButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+  .ctaButtonLight,
+  .ctaButtonOutline {
+    display: inline-block;
+    padding: 0.8rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ctaButtonLight {
+    color: #0f4c3a;
+    background: #ffffff;
+  }
+  .ctaButtonOutline {
+    color: #ffffff;
+    border: 2px solid #ffffff;
+  }
+  .ctaButtonOutline:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  @media (max-width: 800px) {
+    .crisisLayout,
+    .expectLayout:has(.expectVisual) {
+      grid-template-columns: 1fr;
+    }
+    .crisisBand,
+    .reachSection,
+    .expectSection,
+    .supportSection,
+    .eligibilitySection,
+    .faqSection {
+      padding: 3rem 0;
+    }
+    .expectImage {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (max-width: 600px) {
+    .stripWrap {
+      --waveHeight: 44px;
+    }
+    .crisisSide {
+      padding: 1.4rem;
+    }
+    .closingCtaInner {
+      padding: 3.5rem 1.5rem;
+    }
+    .closingButtons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reachCard,
+    .stepItem,
+    .expectVisual,
+    .faqItem,
+    .supportLink,
+    .ctaButtonGhost {
+      transition: none;
+    }
+  }
+</style>
