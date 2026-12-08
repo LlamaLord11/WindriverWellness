@@ -1,0 +1,808 @@
+---
+import '@fontsource-variable/fraunces';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const aboutImageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/images/about/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true }
+);
+
+const findAboutImage = (imageName: string) => {
+  const matchingEntry = Object.entries(aboutImageModules).find(([filePath]) => {
+    const fileName = filePath.split('/').pop() ?? '';
+    return fileName.replace(/\.[^.]+$/, '').toLowerCase() === imageName;
+  });
+  return matchingEntry ? matchingEntry[1].default : null;
+};
+
+const whoWeAreImage = findAboutImage('about');
+
+const milestones = [
+  {
+    title: 'The center is built',
+    description:
+      'The building is complete, and Indian Health Service funding supports its core operations.',
+    status: 'Complete',
+  },
+  {
+    title: 'Our doors are open',
+    description:
+      'Free counseling, group therapy, addiction counseling, and community programs are available now.',
+    status: 'Now',
+  },
+  {
+    title: 'Community Q&As',
+    description:
+      "Open sessions at the Wind River Recreation Center, Riverton City Hall, and Lander City Hall, where residents can ask questions and help shape the center's direction. Dates to be announced.",
+    status: 'Coming soon',
+  },
+  {
+    title: 'The overnight crisis line opens',
+    description: 'Whenever the office is closed, weeknights 5 p.m. to 8 a.m. and all weekend, someone will always be on the other end of the line.',
+    status: 'June 2027',
+  },
+];
+
+const values = [
+  {
+    title: 'Free and equitable',
+    description: "Care shouldn't depend on what someone can pay.",
+    iconPaths:
+      '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  },
+  {
+    title: 'Community first',
+    description:
+      'Monthly events, school visits every semester, and ceremonies hosted by local community members bring care out of the office.',
+    iconPaths:
+      '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  },
+  {
+    title: 'Evidence-based',
+    description:
+      'Our counseling is grounded in approaches with a strong research record, such as cognitive behavioral therapy.',
+    iconPaths:
+      '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V16h8v-1.26A7 7 0 0 0 12 2z"/>',
+  },
+];
+
+const supportAreas = ['Overnight crisis line', 'Front desk coverage', 'Community outreach'];
+
+const teamGroups = [
+  {
+    heading: 'Leadership',
+    members: [
+      {
+        id: 'cole',
+        name: 'Cole Jordan',
+        initials: 'CJ',
+        role: 'Chief Technology Officer',
+        credentials: [
+          'B.S., Computer Science, University of Wyoming',
+          'Certified Information Systems Security Professional (CISSP)',
+        ],
+        bio: "Oversees the center's website, donation page, volunteer sign-up, and the digital tools that make it easier for community members to reach us. He has built websites and web services for university courses and outside clients, from planning through maintenance.",
+      },
+      {
+        id: 'twila',
+        name: 'Twila Estrada',
+        initials: 'TE',
+        role: 'Chief Financial Officer',
+        credentials: [
+          'B.S., Accounting, University of Wyoming',
+          'Certified Nonprofit Accounting Professional (CNAP)',
+        ],
+        bio: "Oversees the center's finances, including donations and the volunteer shift stipend. She grew up on the reservation, has worked with students at Wind River Job Corps, and spent two years in an assisted living facility, where she saw how mental health affects older adults.",
+      },
+    ],
+  },
+  {
+    heading: 'Clinical Team',
+    members: [
+      {
+        id: 'branson',
+        name: 'Branson Saltsgaver',
+        initials: 'BS',
+        role: 'Therapist, Cognitive Behavioral Therapy',
+        credentials: [
+          'B.S., Psychology',
+          'Certified Mental Health Worker (CMHW), Wyoming',
+          'Training in Cognitive Behavioral Therapy',
+        ],
+        bio: 'Leads the center\'s CBT work. His background is in psychology, with research experience in the Motivation and Cognition Lab and the TRAPP Lab, and coursework in psychopathology, clinical psychology, and personality science.',
+      },
+      {
+        id: 'naiche',
+        name: 'Naiche Estrada',
+        initials: 'NE',
+        role: 'Therapist, Addiction Counseling',
+        credentials: [
+          'M.A., Clinical Mental Health Counseling',
+          'Licensed Addictions Therapist (LAT), Wyoming',
+          'Certified Substance Abuse Counselor',
+        ],
+        bio: 'Leads substance abuse intervention and counseling. He grew up on the reservation and has seen firsthand how addiction and mental health affect its people. He has also worked with the elderly in assisted living and built a business of his own.',
+      },
+    ],
+  },
+].map((teamGroup) => ({
+  ...teamGroup,
+  members: teamGroup.members.map((member) => ({
+    ...member,
+    photo: findAboutImage(member.id),
+  })),
+}));
+---
+
+<BaseLayout title="About">
+  <PageHeader
+    title="About Us"
+    subtitle="A free mental health and wellness center built for the Wind River community, and supported by it."
+    eyebrow="Our Story"
+  />
+
+  <section class="whoSection">
+    <div class="container whoLayout">
+      <div class="whoVisual">
+        {
+          whoWeAreImage && (
+            <Image
+              src={whoWeAreImage}
+              alt=""
+              class="whoImage"
+              widths={[480, 800, 1100]}
+              sizes="(max-width: 800px) 100vw, 520px"
+              loading="lazy"
+            />
+          )
+        }
+      </div>
+      <div class="whoText">
+        <p class="eyebrow">Who We Are</p>
+        <h2 class="sectionHeading">Care close to home.</h2>
+        <p class="missionText">
+          To provide comprehensive mental health and wellness services to the Wind River
+          Reservation community. Promoting healing, resilience, and overall well-being.
+        </p>
+        <p>
+          The Wind River Mental Health and Wellness Center provides free, equitable mental health
+          services to the community. We offer evidence-based counseling, substance abuse
+          intervention, and mindfulness workshops, on-site and throughout the community. We focus
+          on the whole community, not only on individuals.
+        </p>
+        <a class="buttonPrimary" href={`${baseUrl}/programs/`}>Explore our programs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="storySection">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">Our Story</p>
+        <h2 class="sectionHeading isCentered">How the Center Came to Be</h2>
+      </div>
+      <ol class="timeline">
+        {
+          milestones.map((milestone) => (
+            <li class="timelineItem">
+              <span class="timelineMarker" aria-hidden="true"></span>
+              <div class="timelineCard">
+                <p class="timelineStatus">{milestone.status}</p>
+                <h3>{milestone.title}</h3>
+                <p>{milestone.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="valuesSection">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">What Guides Us</p>
+        <h2 class="sectionHeading isCentered">Our Values</h2>
+      </div>
+      <div class="valuesGrid">
+        {
+          values.map((value) => (
+            <article class="valueCard">
+              <div class="valueIcon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  set:html={value.iconPaths}
+                />
+              </div>
+              <h3>{value.title}</h3>
+              <p>{value.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="fundingSection">
+    <div class="container fundingInner">
+      <p class="eyebrow isLight">How We're Funded</p>
+      <h2 class="fundingHeading">Supported by the community it serves.</h2>
+      <p>
+        Indian Health Service funding supports our core operations, but it doesn't cover everything
+        it takes to be there when someone reaches out. Donations and volunteer time keep three
+        things going, and each category of support is named openly.
+      </p>
+      <ul class="supportChips">
+        {supportAreas.map((supportArea) => <li>{supportArea}</li>)}
+      </ul>
+      <div class="fundingButtons">
+        <a class="ctaButtonLight" href={`${baseUrl}/donate/`}>Donate</a>
+        <a class="ctaButtonOutline" href={`${baseUrl}/get-involved/`}>Get Involved</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="teamSection">
+    <div class="container">
+      <div class="sectionIntro">
+        <p class="eyebrow">Our Team</p>
+        <h2 class="sectionHeading isCentered">Meet the Team</h2>
+        <p>The people who run the center and the people who care for the community.</p>
+      </div>
+      {
+        teamGroups.map((teamGroup) => (
+          <div class="teamGroup">
+            <h3 class="teamGroupHeading">{teamGroup.heading}</h3>
+            <div class="teamGrid">
+              {teamGroup.members.map((member) => (
+                <article class="teamCard">
+                  <div class="teamAvatar">
+                    {member.photo ? (
+                      <Image
+                        src={member.photo}
+                        alt={member.name}
+                        class="teamPhoto"
+                        widths={[160, 320]}
+                        sizes="96px"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span aria-hidden="true">{member.initials}</span>
+                    )}
+                  </div>
+                  <h4>{member.name}</h4>
+                  <p class="teamRole">{member.role}</p>
+                  <ul class="credentialList">
+                    {member.credentials.map((credential) => (
+                      <li>{credential}</li>
+                    ))}
+                  </ul>
+                  <p class="teamBio">{member.bio}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+      <p class="teamFootnote">
+        Staff profiles and credentials are provided for this demonstration website.
+      </p>
+    </div>
+  </section>
+
+  <section class="closingCta">
+    <div class="closingCtaInner">
+      <h2>Help us keep the doors open.</h2>
+      <p>Your support keeps free, community-centered care available on the Wind River Reservation.</p>
+      <div class="closingButtons">
+        <a class="ctaButtonLight" href={`${baseUrl}/donate/`}>Donate</a>
+        <a class="ctaButtonOutline" href={`${baseUrl}/contact/`}>Contact Us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const revealTargets = document.querySelectorAll<HTMLElement>(
+    '.whoText, .whoVisual, .timelineItem, .valueCard, .teamCard'
+  );
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver(
+      (observedEntries, activeObserver) => {
+        observedEntries.forEach((observedEntry) => {
+          if (observedEntry.isIntersecting) {
+            observedEntry.target.classList.remove('revealPending');
+            activeObserver.unobserve(observedEntry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealTargets.forEach((revealTarget) => {
+      revealTarget.classList.add('revealPending');
+      revealObserver.observe(revealTarget);
+    });
+  }
+</script>
+
+<style>
+  :global(main:has(.closingCta) + .siteFooter) {
+    margin-top: 0;
+  }
+  .eyebrow {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--colorPrimaryDark);
+  }
+  .eyebrow.isLight {
+    color: #b9f5dd;
+  }
+  .sectionHeading {
+    margin: 0 0 1rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--colorPrimaryDark);
+  }
+  .sectionHeading::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 0.8rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1fb58f, #7cc4b4);
+  }
+  .sectionHeading.isCentered {
+    text-align: center;
+  }
+  .sectionHeading.isCentered::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sectionIntro {
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+  .sectionIntro p:last-child {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .whoSection {
+    --waveHeight: 64px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: calc(var(--waveHeight) * -1);
+    padding: calc(4rem + var(--waveHeight)) 0 4.5rem;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 70%, var(--colorSurface) 100%);
+  }
+  .whoSection::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 140px;
+    right: -120px;
+    width: 340px;
+    height: 340px;
+    border: 2px solid rgba(31, 181, 143, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .whoLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 4.5rem);
+  }
+  .whoLayout:has(.whoImage) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .whoVisual:not(:has(.whoImage)) {
+    display: none;
+  }
+  .whoText,
+  .whoVisual,
+  .timelineItem,
+  .valueCard,
+  .teamCard {
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .whoText > p:not(.eyebrow) {
+    margin: 0 0 1.1rem;
+  }
+  .missionText {
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+    line-height: 1.5;
+    color: #0d2f27;
+  }
+  .whoImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 18px 40px rgba(15, 76, 58, 0.25);
+  }
+  .storySection {
+    padding: 4.5rem 0;
+    background: var(--colorSurface);
+  }
+  .timeline {
+    position: relative;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 11px;
+    width: 3px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #0f4c3a, #1fb58f, #7cc4b4);
+  }
+  .timelineItem {
+    position: relative;
+    padding: 0 0 1.5rem 3rem;
+  }
+  .timelineItem:last-child {
+    padding-bottom: 0;
+  }
+  .timelineMarker {
+    position: absolute;
+    top: 1.35rem;
+    left: 0;
+    width: 25px;
+    height: 25px;
+    border: 5px solid #ffffff;
+    border-radius: 50%;
+    background: #1fb58f;
+    box-shadow: 0 0 0 3px rgba(31, 181, 143, 0.35);
+  }
+  .timelineCard {
+    padding: 1.4rem 1.6rem;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 76, 58, 0.1);
+  }
+  .timelineStatus {
+    margin: 0 0 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #1fb58f;
+  }
+  .timelineCard h3 {
+    margin: 0 0 0.4rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.3rem;
+    color: #0d2f27;
+  }
+  .timelineCard p:last-child {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .valuesSection {
+    padding: 4.5rem 0;
+    background: #ffffff;
+  }
+  .valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .valueCard {
+    padding: 2rem 1.75rem;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    background:
+      linear-gradient(#ffffff, #ffffff) padding-box,
+      linear-gradient(135deg, #0f4c3a, #1fb58f, #7cc4b4) border-box;
+    box-shadow: 0 8px 24px rgba(15, 76, 58, 0.12);
+  }
+  .valueIcon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1rem;
+    border-radius: 14px;
+    color: #ffffff;
+    background: linear-gradient(160deg, #0f4c3a, #1fb58f);
+    box-shadow: 0 8px 18px rgba(15, 76, 58, 0.3);
+  }
+  .valueIcon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .valueCard h3 {
+    margin: 0 0 0.5rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.35rem;
+    color: #0d2f27;
+  }
+  .valueCard p {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .fundingSection {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 4.5rem 0;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f4c3a, #2f7d6d);
+  }
+  .fundingSection::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -140px;
+    left: -100px;
+    width: 320px;
+    height: 320px;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .fundingSection::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 7%;
+    bottom: 40px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(185, 245, 221, 0.18);
+    pointer-events: none;
+  }
+  .fundingInner {
+    max-width: 46rem;
+    text-align: center;
+  }
+  .fundingHeading {
+    margin: 0 0 1rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+  .fundingInner > p:not(.eyebrow) {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .supportChips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .supportChips li {
+    padding: 0.55rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .fundingButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .teamSection {
+    padding: 4.5rem 0;
+    background: var(--colorSurface);
+  }
+  .teamGroup {
+    margin-bottom: 2.5rem;
+  }
+  .teamGroupHeading {
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--colorPrimaryDark);
+  }
+  .teamGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 56rem;
+    margin: 0 auto;
+  }
+  .teamCard {
+    padding: 2rem;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    background:
+      linear-gradient(#ffffff, #ffffff) padding-box,
+      linear-gradient(135deg, #0f4c3a, #1fb58f, #7cc4b4) border-box;
+    box-shadow: 0 8px 24px rgba(15, 76, 58, 0.12);
+  }
+  .teamAvatar {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border-radius: 50%;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(160deg, #0f4c3a, #1fb58f);
+    box-shadow: 0 8px 18px rgba(15, 76, 58, 0.3);
+  }
+  .teamPhoto {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .teamCard h4 {
+    margin: 0;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: 1.4rem;
+    color: #0d2f27;
+  }
+  .teamRole {
+    margin: 0.2rem 0 0.9rem;
+    font-weight: 700;
+    color: #1fb58f;
+  }
+  .credentialList {
+    margin: 0 0 1rem;
+    padding: 0.75rem 0 0.75rem 1rem;
+    border-left: 3px solid #b9f5dd;
+    font-size: 0.88rem;
+    list-style: none;
+    color: #264a40;
+  }
+  .credentialList li {
+    margin-bottom: 0.25rem;
+  }
+  .credentialList li:last-child {
+    margin-bottom: 0;
+  }
+  .teamBio {
+    margin: 0;
+    color: var(--colorMuted);
+  }
+  .teamFootnote {
+    margin: 0.5rem 0 0;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--colorMuted);
+  }
+  .revealPending {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .closingCta {
+    background: linear-gradient(135deg, #0f4c3a, #2f7d6d 55%, #1fb58f);
+  }
+  .closingCtaInner {
+    padding: 4.5rem 1.5rem;
+    text-align: center;
+    color: #ffffff;
+  }
+  .closingCtaInner h2 {
+    max-width: 26ch;
+    margin: 0 auto 0.75rem;
+    font-family: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .closingCtaInner p {
+    max-width: 40rem;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+  .closingButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+  .ctaButtonLight,
+  .ctaButtonOutline {
+    display: inline-block;
+    padding: 0.8rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ctaButtonLight {
+    color: #0f4c3a;
+    background: #ffffff;
+  }
+  .ctaButtonOutline {
+    color: #ffffff;
+    border: 2px solid #ffffff;
+  }
+  .ctaButtonOutline:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  @media (max-width: 800px) {
+    .whoLayout:has(.whoImage) {
+      grid-template-columns: 1fr;
+    }
+    .storySection,
+    .valuesSection,
+    .fundingSection,
+    .teamSection {
+      padding: 3rem 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .whoSection {
+      --waveHeight: 44px;
+      padding-bottom: 3rem;
+    }
+    .teamCard {
+      padding: 1.5rem;
+    }
+    .timelineItem {
+      padding-left: 2.5rem;
+    }
+    .closingCtaInner {
+      padding: 3.5rem 1.5rem;
+    }
+    .closingButtons,
+    .fundingButtons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .ctaButtonLight,
+    .ctaButtonOutline {
+      text-align: center;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .whoText,
+    .whoVisual,
+    .timelineItem,
+    .valueCard,
+    .teamCard {
+      transition: none;
+    }
+  }
+</style>

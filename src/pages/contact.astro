@@ -3,6 +3,7 @@
 import '@fontsource-variable/fraunces';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CrisisStrip from '../components/CrisisStrip.astro';
 import introHeaderImage from '../assets/images/home/IntroHeader1.webp';
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -24,8 +25,8 @@ const contactDetails = [
   },
   {
     title: 'Visit Our Center',
-    value: '100 Community Wellness Road',
-    secondary: 'Fort Washakie, WY 82514',
+    value: '14 Great Plains Road',
+    secondary: 'Arapahoe, WY 82510',
     description: 'Our center is located in the Wind River community.',
     icon: 'map-pin',
   },
@@ -81,14 +82,7 @@ const eligibilityItems = [
     </div>
   </section>
 
-  <section class="crisisStrip">
-    <p>
-      In crisis right now? Call or text <a href="tel:988">988</a>, the national
-      Suicide &amp; Crisis Lifeline, available 24/7. Our overnight line (6 p.m.
-      to 6 a.m.) opens with the center in June 2027:
-      (307) 555-0142 (demonstration number).
-    </p>
-  </section>
+  <CrisisStrip />
 
   <section class="contactDetailsSection sectionPadding">
     <div class="container">
@@ -317,6 +311,10 @@ const eligibilityItems = [
         <p>
           Our team is available during regular office hours to answer questions,
           provide information, and help connect community members with services.
+        </p>
+        <p>
+          Some groups and community events meet in the evening, outside office
+          hours. See our <a href={`${baseUrl}/news/`}>News/Events page</a> for dates, times, and locations.
         </p>
         <p>
           If you need immediate crisis support outside of these hours, call or
@@ -737,27 +735,6 @@ const eligibilityItems = [
   .buttonLight:hover,
   .buttonOutlineLight:hover {
     transform: translateY(-2px);
-  }
-
-  .crisisStrip {
-    padding: 1rem 1.5rem;
-    color: #fff;
-    background: #174b39;
-    text-align: center;
-  }
-
-  .crisisStrip p {
-    max-width: 1050px;
-    margin: 0 auto;
-    font-size: 0.94rem;
-    line-height: 1.65;
-  }
-
-  .crisisStrip a {
-    color: #fff;
-    font-weight: 800;
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
   .sectionIntro {

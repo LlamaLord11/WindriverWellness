@@ -10,7 +10,7 @@ export const donationFunds = {
   crisisLine: {
     id: 'crisis-line',
     name: 'Overnight Crisis Line',
-    description: 'Keeps someone on the other end of the line from 6 p.m. to 6 a.m.',
+    description: 'Will keep someone on the other end of the line whenever the office is closed (weeknights 5 p.m. to 8 a.m. and all weekend) once the line opens in June 2027.',
     raised: 17938,
     goal: 30000,
   },

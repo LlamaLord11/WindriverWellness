@@ -3,6 +3,7 @@ import '@fontsource-variable/fraunces';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CrisisStrip from '../components/CrisisStrip.astro';
 import introHeaderImage from '../assets/images/home/IntroHeader1.webp';
 import { getEventEntries, getTodaySortKey } from '../utils/eventPosters';
 import { donationFunds, getFundPercent } from '../data/donationFunds';
@@ -67,12 +68,14 @@ const statCards = [
 
 const serviceCards = [
   {
+    id: 'individual-therapy',
     title: 'Individual Therapy',
     description: 'Cognitive behavioral and dialectical behavior therapy with our clinical team.',
     iconPaths:
       '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   },
   {
+    id: 'group-therapy',
     title: 'Group Therapy',
     description:
       'Small groups of 5 to 12 people, including grief support and substance use recovery.',
@@ -80,6 +83,7 @@ const serviceCards = [
       '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   },
   {
+    id: 'couples-family',
     title: 'Couples & Family Therapy',
     description:
       'Talk therapy that helps families communicate, work through generational trauma, and build a more supportive home.',
@@ -87,6 +91,7 @@ const serviceCards = [
       '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   },
   {
+    id: 'addiction-counseling',
     title: 'Addiction Counseling',
     description:
       'Substance abuse intervention and counseling with a dedicated addiction counselor.',
@@ -94,13 +99,15 @@ const serviceCards = [
       '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/>',
   },
   {
+    id: 'crisis-line',
     title: 'Overnight Crisis Line',
     description:
-      'When the office is closed and everyone else is asleep, someone is on the other end, 6 p.m. to 6 a.m.',
+      'Opening June 2027: whenever the office is closed, weeknights 5 p.m. to 8 a.m. and all weekend, someone will be on the other end of the line.',
     iconPaths:
       '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
   },
   {
+    id: 'community-outreach',
     title: 'Community Outreach',
     description:
       'Monthly community events, school visits every semester, mindfulness workshops, and ceremonies hosted by local community members.',
@@ -129,21 +136,16 @@ const eligibilityItems = [
       loading="eager"
     />
     <div class="indexTopOverlay">
-      <h1>The Windriver Mental Health and Wellness Center</h1>
+      <h1>The Wind River Mental Health and Wellness Center</h1>
       <p class="heroTagline">Healing, resilience, and well-being for the Wind River community.</p>
       <div class="heroButtons">
         <a class="buttonGhost" href={`${baseUrl}/get-help/`}>Get Help</a>
-        <a class="buttonPrimary" href={`${baseUrl}/mock-notice/?from=donate`}>Donate</a>
+        <a class="buttonPrimary" href={`${baseUrl}/donate/`}>Donate</a>
       </div>
     </div>
   </section>
 
-  <section class="crisisStrip">
-    <p>
-      In crisis right now? Call or text <a href="tel:988">988</a>, or chat at <a href="https://988lifeline.org" target="_blank" rel="noopener noreferrer">988lifeline.org</a>.
-      This is the national Suicide &amp; Crisis Lifeline, available 24/7. Our overnight line (6 p.m. to 6 a.m.) opens with the center in June 2027: (307) 555-0142 (this is a demonstration number and is not real or functional).
-    </p>
-  </section>
+  <CrisisStrip />
 
   <section class="missionSection">
     <div class="container splitLayout">
@@ -227,7 +229,7 @@ const eligibilityItems = [
               </div>
               <h3 class="serviceTitle">{serviceCard.title}</h3>
               <p>{serviceCard.description}</p>
-              <a class="serviceLink" href={`${baseUrl}/programs/`}>Learn more →</a>
+              <a class="serviceLink" href={`${baseUrl}/programs/#${serviceCard.id}`}>Learn more →</a>
             </article>
           ))
         }
@@ -272,7 +274,7 @@ const eligibilityItems = [
             <p>Longer-term, built around balancing acceptance and change, used for mood disorders and substance use.</p>
           </div>
         </div>
-        <a class="buttonPrimary" href={`${baseUrl}/programs/`}>Explore our programs</a>
+        <a class="buttonPrimary" href={`${baseUrl}/programs/#individual-therapy`}>Explore our programs</a>
       </div>
     </div>
   </section>
@@ -320,7 +322,7 @@ const eligibilityItems = [
           <h3>Donate</h3>
           <p>
             Indian Health Service funding supports our core operations, but it doesn't cover everything.
-            Your donation keeps the overnight crisis line staffed, the front desk covered, and outreach
+            Your donation helps staff the overnight crisis line when it opens in June 2027, keeps the front desk covered, and keeps outreach
             events running in schools and community gathering places.
           </p>
           <div class="fundProgress">
@@ -339,7 +341,7 @@ const eligibilityItems = [
               <div class="fundFill" style={`width: ${fundPercent}%`}></div>
             </div>
           </div>
-          <a class="buttonPrimary helpButton" href={`${baseUrl}/mock-notice/?from=donate`}>Donate</a>
+          <a class="buttonPrimary helpButton" href={`${baseUrl}/donate/#giveNow`}>Donate</a>
         </article>
         <article class="helpCard">
           <h3>Volunteer</h3>
@@ -348,7 +350,7 @@ const eligibilityItems = [
             through our doors. Each volunteer receives $30 at the end of every shift, and every shift
             helps keep the center open to the community.
           </p>
-          <a class="buttonPrimary helpButton" href={`${baseUrl}/mock-notice/?from=volunteer`}>Volunteer</a>
+          <a class="buttonPrimary helpButton" href={`${baseUrl}/get-involved/#front-desk`}>Volunteer</a>
         </article>
         <article class="helpCard">
           <h3>Join Our Team</h3>
@@ -359,7 +361,7 @@ const eligibilityItems = [
             intern leads our marketing and social media outreach and is open to current or recent Central
             Wyoming College graduates.
           </p>
-          <a class="buttonPrimary helpButton" href={`${baseUrl}/careers/`}>See open positions</a>
+          <a class="buttonPrimary helpButton" href={`${baseUrl}/careers/#internships`}>See open positions</a>
         </article>
       </div>
     </div>
@@ -395,7 +397,7 @@ const eligibilityItems = [
               </div>
               <a class="eventsButton" href={`${baseUrl}/news/`}>See all news &amp; events →</a>
               <p class="nextEventHint">
-                Community Q&amp;As, awareness walks, and more are posted on our News/Events page.
+                Guest speakers, the Indigenous Wellness 5K, group sessions, and more are posted on our News/Events page. Community Q&amp;A dates will be announced there soon.
               </p>
             </div>
           </div>
@@ -427,7 +429,7 @@ const eligibilityItems = [
       <h2>A healthier community starts with an active one.</h2>
       <p>Give, volunteer, or join us at an upcoming event.</p>
       <div class="closingButtons">
-        <a class="ctaButtonLight" href={`${baseUrl}/mock-notice/?from=donate`}>Donate</a>
+        <a class="ctaButtonLight" href={`${baseUrl}/donate/`}>Donate</a>
         <a class="ctaButtonOutline" href={`${baseUrl}/get-involved/`}>Get Involved</a>
       </div>
     </div>
@@ -490,21 +492,6 @@ const eligibilityItems = [
   }
   .buttonGhost:hover {
     background: rgba(255, 255, 255, 0.18);
-  }
-  .crisisStrip {
-    padding: 0.9rem 1.5rem;
-    text-align: center;
-    color: #ffffff;
-    background: #0f4c3a;
-  }
-  .crisisStrip p {
-    max-width: 62rem;
-    margin: 0 auto;
-    font-size: 0.95rem;
-  }
-  .crisisStrip a {
-    color: #b9f5dd;
-    font-weight: 700;
   }
   .sectionHeading {
     margin: 0 0 1rem;
